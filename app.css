@@ -82,3 +82,6 @@ button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); backgr
 .transcript th, .transcript td { text-align: left; padding: 4px 10px; border-bottom: 1px solid var(--line); }
 .transcript th { background: #fafafa; }
 .foot { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+.tag.with { background: #fff4d6; color: #8a5a00; }
+.tag.assumed { background: #f1f1f3; color: #6b6b70; }
+.small { font-size: 12px; }

@@ -212,11 +212,14 @@
     if (!cards.length) cards.push(h('div', { class: 'card' }, h('div', { class: 'row' }, pill('done'), h('div', {}, 'Every requirement is done or in progress.'))));
     const assumed = N.electives.some(c => c.assumed);
     $('next').replaceChildren(h('div', { class: 'next-grid' }, cards),
-      assumed ? h('p', { class: 'muted' }, 'Elective prerequisites are assumed to be a year of General Biology until the real ones are added to the rules.') : null);
+      assumed ? h('p', { class: 'muted' }, 'Courses marked "prereqs assumed" aren\'t in the catalog data yet; they assume a year of General Biology.') : null);
   }
   function electiveItem(c) {
     return h('li', {}, h('code', {}, c.code), ' ', c.title, c.cr ? ` (${c.cr} cr)` : '',
-      c.lab ? h('span', { class: 'tag' }, 'LAB') : null, c.offered ? h('span', { class: 'tag' }, c.offered) : null);
+      c.lab ? h('span', { class: 'tag' }, 'LAB') : null, c.offered ? h('span', { class: 'tag' }, c.offered) : null,
+      c.takeWith && c.takeWith.length ? h('span', { class: 'tag with' }, 'take with ' + c.takeWith.join(' + ')) : null,
+      c.assumed ? h('span', { class: 'tag assumed', title: 'Prerequisites not in the rules yet; assumed to be a year of General Biology' }, 'prereqs assumed') : null,
+      c.note ? h('div', { class: 'muted small' }, c.note) : null);
   }
 
   function renderTranscript(terms) {

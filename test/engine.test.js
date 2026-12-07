@@ -159,3 +159,36 @@ test('real transcript sample: parser GPA matches the transcript', { skip: !fs.ex
   assert.equal(g.credits, parsed.reported.cumCredits);
   assert.equal(g.points, parsed.reported.cumPoints);
 });
+
+// ---------- Prerequisites from the catalog ----------
+const eligible = (a, code) => a.eligibleNext.electives.find(x => x.code === code);
+
+test('General Microbiology is not open until Organic Chemistry I', () => {
+  const before = audit(rules, fullCore.slice(0, 2));          // Gen Bio + Gen Chem only
+  assert.equal(eligible(before, '01:447:390'), undefined);
+  const after = audit(rules, fullCore.slice(0, 3));           // + Orgo I
+  assert.ok(eligible(after, '01:447:390'));
+});
+
+test('a lab with a corequisite is open, with "take with" the lecture', () => {
+  const a = audit(rules, fullCore.slice(0, 2));
+  const lab = eligible(a, '01:146:357');                       // Systems Physiology Lab
+  assert.ok(lab);
+  assert.deepEqual(lab.takeWith, ['01:146:356']);
+});
+
+test('upper-level genetics electives need Genetics first', () => {
+  const a = audit(rules, fullCore.slice(0, 2));
+  assert.equal(eligible(a, '01:447:486'), undefined);
+  const b = audit(rules, fullCore.slice(0, 3));                // Genetics is in Fall 2024 term
+  assert.ok(eligible(b, '01:447:486'));
+});
+
+test('missing prereqs report the shortest route', () => {
+  const { buildRecord, prereqsMet } = require('../engine');
+  const rec = buildRecord(rules, [term('Fall 2024', c('01:119:115'), c('01:119:116'), c('01:160:161'))]);
+  // Systems Physiology: Gen Bio + (161, 162, 171) or (163, 164, 171). Student has 161, so the 161 route is shorter.
+  const r = prereqsMet(rules, rec, '01:146:356');
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.missing, ['01:160:162', '01:160:171']);
+});

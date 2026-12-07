@@ -220,10 +220,20 @@ function prereqsMet(rules, rec, code) {
   const c = rules.courses[code] || {};
   let options = c.prereqs, assumed = false;
   if (options === undefined && c.elective && rules.default_elective_prereqs) { options = rules.default_elective_prereqs.options; assumed = true; }
-  if (!options || !options.length) return { ok: true, assumed, unverified: !!c.verify };
+  const base = { assumed, unverified: !!c.verify, note: c.prereq_note || null, takeWith: [] };
+  // Corequisites ("pre- or corequisite") never block: if not already done/in progress, take them together
+  if (c.coreqs && c.coreqs.length && !c.coreqs.some(opt => opt.every(p => isDoneOrIP(rec, p)))) {
+    base.takeWith = fewestMissing(rec, c.coreqs);
+  }
+  if (!options || !options.length) return { ok: true, missing: [], ...base };
   const ok = options.some(opt => opt.every(p => isDoneOrIP(rec, p)));
-  const missing = ok ? [] : options[0].filter(p => !isDoneOrIP(rec, p));
-  return { ok, assumed, unverified: !!c.verify, missing };
+  return { ok, missing: ok ? [] : fewestMissing(rec, options), ...base };
+}
+
+// The alternative that needs the fewest additional courses (what to tell the student they still need)
+function fewestMissing(rec, options) {
+  return options.map(opt => opt.filter(p => !isDoneOrIP(rec, p)))
+    .sort((a, b) => a.length - b.length)[0] || [];
 }
 
 function eligibleNext(rules, rec, core, electives) {
@@ -298,6 +308,6 @@ function audit(rules, terms) {
   };
 }
 
-const api = { audit, buildRecord, level, subject, DONE, IN_PROGRESS, MISSING, REVIEW };
+const api = { audit, buildRecord, prereqsMet, level, subject, DONE, IN_PROGRESS, MISSING, REVIEW };
 if (typeof module !== 'undefined') module.exports = api;
 if (typeof window !== 'undefined') window.AdvisingEngine = api;

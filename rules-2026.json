@@ -1,7 +1,7 @@
 {
   "_about": {
     "program": "Biological Sciences major (119), Rutgers-New Brunswick (SAS & SEBS)",
-    "rules_version": "2026-12-07 draft 2",
+    "rules_version": "2026-12-07 draft 3",
     "applies_to_catalog": "Current (elective sheet dated March 2026). Older catalogs used 01:119:101/102 in place of 115/116.",
     "sources": [
       "https://biology.rutgers.edu/academics/undergraduate/major-in-biological-sciences",
@@ -11,7 +11,8 @@
     "notes_for_editing": [
       "Anything marked \"verify\": true was NOT in the published sources and needs checking against the catalog or the outgoing advisor.",
       "Course level (100/200/300/400) is derived from the course number by the app, not stored.",
-      "Credits on a student's transcript override the credits listed here (matters for variable-credit courses)."
+      "Credits on a student's transcript override the credits listed here (matters for variable-credit courses).",
+      "prereqs = list of alternatives, each a list of courses that are all required. coreqs = same shape, but may be taken in the same semester."
     ]
   },
   "entry_requirements": {
@@ -685,44 +686,97 @@
       "prereqs": [
         [
           "01:119:115",
-          "01:119:116"
+          "01:119:116",
+          "01:160:161",
+          "01:160:162"
+        ],
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:160:163",
+          "01:160:164"
         ]
       ],
       "verify": true,
-      "_verify_note": "chem prereq too?"
+      "_verify_note": "chem prereq too?",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:245": {
       "title": "Fundamentals of Neurobiology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:270": {
       "title": "Fundamentals of Cell Biology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:295": {
       "title": "Essentials of Cell Biology & Neuroscience",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:322": {
       "title": "Human Histology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:146:270"
+        ],
+        [
+          "01:146:295"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:328": {
       "title": "Human Parasitology",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:329": {
       "title": "Human Parasitology Lab",
       "cr": 1,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "01:146:328"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:350": {
       "title": "Introduction to Light Microscopy Lab",
@@ -734,29 +788,74 @@
       "title": "Systems Physiology",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:160:161",
+          "01:160:162",
+          "01:160:171"
+        ],
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:160:163",
+          "01:160:164",
+          "01:160:171"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:357": {
       "title": "Systems Physiology Lab",
       "cr": 1,
       "elective": true,
       "lab": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "01:146:356"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:445": {
       "title": "Synapses, Neurons, and Circuits",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:146:245",
+          "01:146:270"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:447": {
       "title": "Clinical Neurobiology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:146:245",
+          "01:146:270"
+        ]
+      ],
+      "prereq_note": "Seniors only (department site)",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:456": {
       "title": "Advanced Physiology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:146:356"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:465": {
       "title": "Neurobiology of Pain and Addiction",
@@ -767,12 +866,31 @@
       "title": "Advanced Cell Biology Lab",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:146:470"
+        ]
+      ],
+      "prereq_note": "Or permission of instructor",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:472": {
       "title": "Developmental Biology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:146:270"
+        ],
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:473": {
       "title": "Genetic Regulation in Cell Biology",
@@ -782,13 +900,34 @@
     "01:146:474": {
       "title": "Immunology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:447:380"
+        ],
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:447:384"
+        ]
+      ],
+      "prereq_note": "01:447:390 recommended",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:475": {
       "title": "Lab in Immunology",
       "cr": 1,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "01:146:474"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:146:476": {
       "title": "Honors Immunology",
@@ -798,33 +937,95 @@
     "01:146:481": {
       "title": "Protein Dynamics in Cell Biology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:146:270"
+        ]
+      ],
+      "prereq_source": "CBN department course descriptions"
     },
     "01:447:203": {
       "title": "Honors Computational Genetics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115"
+        ]
+      ],
+      "coreqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_note": "Honors students; first year",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:245": {
       "title": "Intro to Cancer",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:302": {
       "title": "Quantitative Biology & Bioinformatics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:303": {
       "title": "Computational Genetics of Big Data",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:315": {
       "title": "Intro to Research in Genetics",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:161",
+          "01:160:162",
+          "01:160:171"
+        ],
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:163",
+          "01:160:164",
+          "01:160:171"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:345": {
       "title": "Quantitative Methods in Drug Discovery and Development",
@@ -835,44 +1036,143 @@
     "01:447:352": {
       "title": "Genome Evolution",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:354": {
       "title": "Social, Legal and Ethical Implications of the New Genetics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:356": {
       "title": "Evolutionary Medicine",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380",
+          "01:960:401"
+        ],
+        [
+          "01:447:380",
+          "01:960:212"
+        ],
+        [
+          "01:447:384",
+          "01:960:401"
+        ],
+        [
+          "01:447:384",
+          "01:960:212"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:370": {
       "title": "Developmental Genetics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:390": {
       "title": "General Microbiology",
       "cr": 4,
       "elective": true,
       "lab": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:161",
+          "01:160:162",
+          "01:160:171",
+          "01:160:307"
+        ],
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:161",
+          "01:160:162",
+          "01:160:171",
+          "01:160:315"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true,
+      "_verify_note": "Catalog text reads \"305-307 or 315\"; Biology site says Orgo I (307)"
     },
     "01:447:392": {
       "title": "Pathogenic Microbiology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:161",
+          "01:160:162",
+          "01:160:171",
+          "01:160:307"
+        ]
+      ],
+      "prereq_source": "Biology Office of Undergraduate Instruction site"
     },
     "01:447:451": {
       "title": "Genomes",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:460": {
       "title": "Genetics of Compulsive Behavior",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:465": {
       "title": "Genetic Approaches and Research Analysis",
@@ -882,48 +1182,135 @@
     "01:447:470": {
       "title": "Evolutionary Developmental Biology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:484": {
       "title": "Behavioral and Neural Genetics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:447:486": {
       "title": "Evolutionary Genetics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:214": {
       "title": "Intro to Research in Molecular Biology",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:160:161"
+        ],
+        [
+          "01:160:163"
+        ]
+      ],
+      "coreqs": [
+        [
+          "01:160:162"
+        ],
+        [
+          "01:160:164"
+        ]
+      ],
+      "prereq_note": "First-year students who placed out of General Biology with AP credit",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:215": {
       "title": "Honors Intro to Research in Molecular Biology",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "prereq_note": "First-year SAS Honors / Honors College students who placed out of General Biology with AP credit",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:313": {
       "title": "Intro to Biochem Lab",
       "cr": 1,
       "elective": true,
       "lab": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "01:694:301"
+        ],
+        [
+          "01:694:395"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true,
+      "_verify_note": "Catalog lists 01:694:301; 01:694:395 assumed equivalent"
     },
     "01:694:315": {
       "title": "Intro to MBB Research",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:162"
+        ],
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:164"
+        ]
+      ],
+      "prereq_source": "Biology Office of Undergraduate Instruction site"
     },
     "01:694:316": {
       "title": "Honors Intro to MBB Research (694/447)",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:116",
+          "01:160:162"
+        ],
+        [
+          "01:119:116",
+          "01:160:164"
+        ]
+      ],
+      "prereq_note": "Special permission; MBB or Genetics majors",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:390": {
       "title": "Introductory Computational Biology",
@@ -942,57 +1329,212 @@
       "title": "Biochemistry",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:160:307"
+        ],
+        [
+          "01:160:315"
+        ]
+      ],
+      "coreqs": [
+        [
+          "01:160:308"
+        ],
+        [
+          "01:160:316"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:408": {
       "title": "Molecular Biology",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:694:407"
+        ],
+        [
+          "01:694:395"
+        ],
+        [
+          "01:694:301"
+        ],
+        [
+          "11:115:301"
+        ],
+        [
+          "11:115:403"
+        ]
+      ],
+      "prereq_source": "Biology Office of Undergraduate Instruction site"
     },
     "01:694:411": {
       "title": "Molecular Pathways",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:694:407",
+          "01:694:408"
+        ],
+        [
+          "01:447:384",
+          "01:447:385"
+        ],
+        [
+          "11:115:403",
+          "11:115:404"
+        ],
+        [
+          "11:126:481"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:412": {
       "title": "Proteomics and Functional Genomics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:694:407",
+          "01:447:380"
+        ],
+        [
+          "01:694:407",
+          "01:447:384"
+        ]
+      ],
+      "coreqs": [
+        [
+          "01:694:408"
+        ]
+      ],
+      "prereq_note": "Or permission of instructor",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:413": {
       "title": "Chromatin and Epigenomics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:694:408"
+        ],
+        [
+          "01:146:478"
+        ],
+        [
+          "01:447:385"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:421": {
       "title": "Special Topics in Molecular Biology and Biochemistry",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:694:408"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:694:492": {
       "title": "Gene Regulation: Clocks to Cancer",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "01:694:407",
+          "01:694:408"
+        ],
+        [
+          "01:447:384",
+          "01:447:385"
+        ],
+        [
+          "11:115:403",
+          "11:115:404"
+        ],
+        [
+          "11:126:481"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:115:301": {
       "title": "Intro Biochemistry",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:160:209"
+        ],
+        [
+          "01:160:307",
+          "01:160:308"
+        ],
+        [
+          "01:160:315",
+          "01:160:316"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:115:313": {
       "title": "Intro Biochemistry Lab",
       "cr": 1,
       "elective": true,
       "lab": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:160:209"
+        ],
+        [
+          "01:160:307",
+          "01:160:308"
+        ],
+        [
+          "01:160:315",
+          "01:160:316"
+        ]
+      ],
+      "coreqs": [
+        [
+          "11:115:301"
+        ],
+        [
+          "11:115:403"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:115:403": {
       "title": "General Biochemistry I",
       "cr": 4,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:160:307",
+          "01:160:308"
+        ],
+        [
+          "01:160:315",
+          "01:160:316"
+        ]
+      ],
+      "prereq_note": "Organic Chemistry with C or better",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:115:404": {
       "title": "General Biochemistry II",
@@ -1000,124 +1542,294 @@
       "elective": true,
       "starred": true,
       "verify": true,
-      "_verify_note": "sheet prints 'General Biochemistry I' for 404 too"
+      "_verify_note": "sheet prints 'General Biochemistry I' for 404 too",
+      "prereqs": [
+        [
+          "11:115:403"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:115:413": {
       "title": "Experimental Biochemistry I",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "11:115:403"
+        ]
+      ],
+      "prereq_note": "01:447:380 recommended",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:115:414": {
       "title": "Experimental Biochemistry II",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "11:115:404"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:115:422": {
       "title": "Biochemical Mechanisms of Toxicology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:307",
+          "01:160:308"
+        ],
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:315",
+          "01:160:316"
+        ]
+      ],
+      "coreqs": [
+        [
+          "11:115:403"
+        ]
+      ],
+      "prereq_note": "01:146:356 recommended",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:115:423": {
       "title": "Fundamentals of Genomics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:240": {
       "title": "Behavioral Biology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:251": {
       "title": "Fundamentals of Evolution",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:269": {
       "title": "Evolution of Animal Behavior",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:317": {
       "title": "Conservation Ecology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_note": "And permission of instructor",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:323": {
       "title": "Ornithology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:324": {
       "title": "Invertebrate Zoology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:325": {
       "title": "Vertebrate Zoology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:116",
+          "01:119:117"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:332": {
       "title": "Plant Ecology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:116",
+          "01:119:117"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:351": {
       "title": "Principles of Ecology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:352": {
       "title": "Principles of Ecology Lab",
       "cr": 1,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "coreqs": [
+        [
+          "11:216:351"
+        ]
+      ],
+      "prereq_note": "01:119:117 may be taken at the same time",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:360": {
       "title": "Animal Physiological Ecology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:116",
+          "01:119:117"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:411": {
       "title": "Plant Diversity & Evolution",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:412": {
       "title": "Plant Diversity & Evolution Lab",
       "cr": 1,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "11:216:411"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true,
+      "_verify_note": "Not on catalog page; lab for 11:216:411"
     },
     "11:216:441": {
       "title": "Animal Behavior",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_note": "Plus a physiology course, or permission of instructor",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:451": {
       "title": "Climate Change Ecology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:216:351"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:464": {
       "title": "Wildlife Ecology and Conservation",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "11:216:351"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:216:487": {
       "title": "Urban Ecology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:216:332"
+        ],
+        [
+          "11:216:351"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:377:223": {
       "title": "Functional Human Anatomy",
@@ -1147,57 +1859,149 @@
       "cr": 4,
       "elective": true,
       "lab": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:160:161",
+          "01:160:162",
+          "01:160:171"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:067:327": {
       "title": "Animal Reproduction",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:067:391": {
       "title": "Comparative Mammalian Anatomy",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_note": "Juniors and seniors only",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:067:404": {
       "title": "Animal Diseases",
       "cr": 3,
       "elective": true,
-      "starred": true
+      "starred": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_note": "Seniors only",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:067:410": {
       "title": "Neuroendocrinology",
       "cr": 3,
       "elective": true,
-      "offered": "even years only"
+      "offered": "even years only",
+      "prereqs": [],
+      "prereq_note": "Juniors and seniors only",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:067:430": {
       "title": "Animal Micro Techniques and Tissue Culture",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:307",
+          "01:160:308"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true,
+      "_verify_note": "Catalog prints \"01:119:151-117\" (typo); two semesters of organic chemistry",
+      "prereq_note": "Two semesters of organic chemistry"
     },
     "11:067:450": {
       "title": "Endocrinology",
       "cr": 4,
       "elective": true,
-      "offered": "restarts Spring 2027"
+      "offered": "restarts Spring 2027",
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "prereq_note": "Juniors and seniors only; physiology and organic chemistry recommended",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:067:490": {
       "title": "Pathophysiology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:067:300"
+        ],
+        [
+          "01:146:356"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:067:491": {
       "title": "Reproductive & Developmental Toxicology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:067:300"
+        ],
+        [
+          "01:146:356"
+        ],
+        [
+          "11:067:327"
+        ],
+        [
+          "11:115:422"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:067:492": {
       "title": "Molecular and Cellular Physiology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:307",
+          "01:160:308"
+        ]
+      ],
+      "prereq_note": "Or permission of instructor",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:126:383": {
       "title": "Nucleotide Sequence Analysis",
@@ -1253,34 +2057,52 @@
     "11:370:320": {
       "title": "Insect Ecology & Evolution",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true
     },
     "11:370:380": {
       "title": "Insect Biotechnology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [],
+      "prereq_note": "Background in genetics, biochemistry, or entomology",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:370:381": {
       "title": "Insect Biology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true
     },
     "11:370:403": {
       "title": "Insect Structure and Function",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true
     },
     "11:370:406": {
       "title": "Medical & Veterinary Entomology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true
     },
     "11:370:414": {
       "title": "Forensic Entomology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true
     },
     "11:375:312": {
       "title": "Environmental Microbiology Lab",
@@ -1302,34 +2124,127 @@
       "title": "Ichthyology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:116"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:628:462": {
       "title": "The Biology of Living in the Ocean: Boundary Ecosystems & Processes",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:628:320"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:680:390": {
       "title": "General Microbiology",
       "cr": 4,
       "elective": true,
       "lab": true,
-      "note": "Fulfills the 447 distribution group"
+      "note": "Fulfills the 447 distribution group",
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:161",
+          "01:160:162",
+          "01:160:171",
+          "01:160:307"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:680:475": {
       "title": "Microbiomes and Health",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:680:390"
+        ],
+        [
+          "01:447:390"
+        ],
+        [
+          "11:680:201"
+        ]
+      ],
+      "prereq_note": "C or better in General Microbiology (B or better in 11:680:201)",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:680:480": {
       "title": "Microbial Genomics",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:380",
+          "11:680:390"
+        ],
+        [
+          "01:447:380",
+          "01:447:390"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:680:481": {
       "title": "Microbial Physiology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:115:403",
+          "11:680:390"
+        ],
+        [
+          "11:115:403",
+          "01:447:390"
+        ],
+        [
+          "11:115:301",
+          "11:680:390"
+        ],
+        [
+          "11:115:301",
+          "01:447:390"
+        ],
+        [
+          "01:694:301",
+          "11:680:390"
+        ],
+        [
+          "01:694:301",
+          "01:447:390"
+        ],
+        [
+          "01:694:407",
+          "11:680:390"
+        ],
+        [
+          "01:694:407",
+          "01:447:390"
+        ],
+        [
+          "01:694:395",
+          "11:680:390"
+        ],
+        [
+          "01:694:395",
+          "01:447:390"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
+      "verify": true,
+      "_verify_note": "01:694:395 assumed acceptable"
     },
     "11:680:490": {
       "title": "Molecular Mechanisms of Virulence",
@@ -1339,58 +2254,175 @@
     "11:680:491": {
       "title": "Microbial Ecology and Diversity",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:447:390"
+        ],
+        [
+          "11:680:390"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:680:492": {
       "title": "Microbial Ecology and Diversity Lab",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "11:680:491"
+        ]
+      ],
+      "prereq_note": "Or equivalent lab experience, with permission",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:680:494": {
       "title": "Applied Microbiology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "11:680:390"
+        ],
+        [
+          "01:447:390"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:709:400": {
       "title": "Advanced Nutrition I: Regulation of Macronutrient Metabolism",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:115:403"
+        ],
+        [
+          "11:115:404"
+        ],
+        [
+          "01:694:301"
+        ],
+        [
+          "01:694:407"
+        ],
+        [
+          "01:694:408"
+        ],
+        [
+          "11:115:301"
+        ]
+      ],
+      "prereq_note": "C or better",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:709:401": {
       "title": "Advanced Nutrition II: Energy and Micronutrient Metabolism",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "11:115:403"
+        ],
+        [
+          "11:115:404"
+        ],
+        [
+          "01:694:301"
+        ],
+        [
+          "01:694:407"
+        ],
+        [
+          "01:694:408"
+        ],
+        [
+          "11:115:301"
+        ]
+      ],
+      "prereq_note": "C or better",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:776:302": {
       "title": "General Plant Pathology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:119:115"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:776:311": {
       "title": "General Plant Pathology Lab",
       "cr": 1,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [],
+      "coreqs": [
+        [
+          "11:776:302"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:776:382": {
       "title": "Plant Physiology",
       "cr": 4,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116",
+          "01:119:117",
+          "01:160:161",
+          "01:160:162",
+          "01:160:171",
+          "11:776:242"
+        ]
+      ],
+      "prereq_note": "Organic chemistry recommended",
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:776:405": {
       "title": "Plant Biosecurity",
       "cr": 3,
       "elective": true,
-      "offered": "even years only"
+      "offered": "even years only",
+      "prereqs": [
+        [
+          "01:119:115",
+          "11:776:242"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "11:776:452": {
       "title": "Plant Tissue Culture",
       "cr": 3,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "prereqs": [
+        [
+          "01:119:115"
+        ],
+        [
+          "11:776:210"
+        ],
+        [
+          "11:776:211"
+        ],
+        [
+          "11:776:242"
+        ]
+      ],
+      "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07"
     },
     "01:119:201": {
       "title": "Independent Study in Biology",
@@ -1534,7 +2566,9 @@
     "R3 Orgo II substitution: which courses does the advising office usually approve?",
     "SEBS-side equivalents of the chemistry/physics/math core (11:xxx numbers) that should count the same.",
     "Typical offering terms (fall/spring/summer) for core and popular electives; needed for an accurate semester planner.",
-    "Does 01:160:309 Organic Chem Lab (2.5 cr) satisfy the R3 orgo lab requirement?"
+    "Does 01:160:309 Organic Chem Lab (2.5 cr) satisfy the R3 orgo lab requirement?",
+    "Prereqs still assumed (not found in catalog): 11:126 Biotechnology, 11:375 Environmental Science, 01:377 Exercise Science, 01:202 Forensic Science, plus 01:146:350/465/473/476, 01:447:345/465, 01:694:390/395, 11:680:490.",
+    "Does 01:694:395 satisfy the biochemistry prerequisite wherever the catalog lists 01:694:301 (e.g. 01:694:313, 11:680:481, 11:709:400)?"
   ],
   "equivalents": {
     "_about": "Old or alternate numbers treated as the same course everywhere (requirements and prereqs).",
