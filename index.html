@@ -16,6 +16,7 @@
 <script src="engine.js"></script>
 <script src="pdf-text.js"></script>
 <script src="demo-student.js"></script>
+<script src="map.js"></script>
 </head>
 <body>
 <header class="top">
@@ -23,10 +24,14 @@
     <h1>Biology Major Audit</h1>
     <p class="sub" id="rulesInfo">Loading rules…</p>
   </div>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" id="tabAudit" class="tab active" aria-selected="true">Audit</button>
+    <button type="button" role="tab" id="tabMap" class="tab" aria-selected="false">Prereq map</button>
+  </nav>
   <div class="privacy">Runs entirely in this browser. Nothing is uploaded or saved; close the tab and it's gone.</div>
 </header>
 
-<main>
+<main id="auditView">
   <section id="start" class="start">
     <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a transcript PDF">
       <strong>Drop an unofficial transcript PDF here</strong>
@@ -65,6 +70,13 @@
     </details>
   </section>
 </main>
+<section id="mapView" class="map-view" hidden>
+  <div id="mapControls" class="map-controls"></div>
+  <div class="map-body">
+    <div id="mapCanvas" class="map-canvas"></div>
+    <aside id="mapPanel" class="map-panel"></aside>
+  </div>
+</section>
 <footer class="foot">This is an advising aid. Degree Navigator remains the official record for graduation.</footer>
 <script src="app.js"></script>
 </body>

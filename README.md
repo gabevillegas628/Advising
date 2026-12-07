@@ -4,7 +4,7 @@ Checks a student's courses against the Biological Sciences major rules. No stude
 
 ## Using it
 
-Open the site (GitHub Pages, see below), drop in an unofficial transcript PDF, and read the audit. **Try a made-up demo student** shows the page without a real transcript.
+Open the site (GitHub Pages, see below), drop in an unofficial transcript PDF, and read the audit. The **Prereq map** tab shows every core course and approved elective by prerequisite chain; click a course to see what it needs and what it opens up. With a student loaded, the map colors courses done / in progress / open now / locked. **Try a made-up demo student** shows the page without a real transcript.
 
 The first tile, **Transcript read**, compares the GPA the tool computes with the one printed on the transcript. If it says *Mismatch*, a row was misread; don't trust that audit.
 
@@ -18,7 +18,7 @@ Repository **Settings → Pages → Build and deployment**: Source *Deploy from 
 
 ## Files
 
-- `index.html`, `app.js`, `app.css`: the audit page. `pdf-text.js` reads the PDF; `demo-student.js` is the made-up example.
+- `index.html`, `app.js`, `app.css`: the audit page. `map.js` draws the prereq map; `pdf-text.js` reads the PDF; `demo-student.js` is the made-up example.
 
 - `rules-2026.json`: the program rules (requirements, electives, conflicts, prereqs, grade policy). Entries marked `"verify": true` still need checking. `open_questions` at the bottom lists what to ask.
 - `parser.js`: reads the text pdf.js pulls from a Rutgers unofficial transcript and returns terms and courses.

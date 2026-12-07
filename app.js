@@ -39,7 +39,20 @@
     RULES = r;
     $('rulesInfo').textContent = `${r._about.program} · rules ${r._about.rules_version}`;
     $('rulesPickLabel').hidden = true;
+    AdvisingMap.setRules(r);
+    if (!$('mapView').hidden) AdvisingMap.render();
   }
+
+  // ---------- tabs ----------
+  function showTab(which) {
+    const map = which === 'map';
+    $('auditView').hidden = map; $('mapView').hidden = !map;
+    $('tabAudit').classList.toggle('active', !map); $('tabMap').classList.toggle('active', map);
+    $('tabAudit').setAttribute('aria-selected', String(!map)); $('tabMap').setAttribute('aria-selected', String(map));
+    if (map) AdvisingMap.render();
+  }
+  $('tabAudit').onclick = () => showTab('audit');
+  $('tabMap').onclick = () => showTab('map');
   $('rulesFile').onchange = async e => {
     try { setRules(JSON.parse(await e.target.files[0].text())); } catch (err) { showError('That rules file could not be read: ' + err.message); }
   };
@@ -78,6 +91,7 @@
     for (const id of ['summary', 'warnings', 'core', 'electives', 'next', 'transcript']) $(id).replaceChildren();
     $('results').hidden = true;
     $('start').hidden = false;
+    AdvisingMap.setAudit(null);
     showError('');
   }
 
@@ -85,6 +99,7 @@
   function run(terms, reported, label) {
     if (!RULES) return showError('Load the rules first.');
     const a = AdvisingEngine.audit(RULES, terms);
+    AdvisingMap.setAudit(a);
     $('studentLabel').textContent = label;
     renderSummary(a, terms, reported);
     renderWarnings(a);
