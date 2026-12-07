@@ -84,4 +84,6 @@ function computeGpa(courses) {
   return { credits, points, gpa: credits ? points / credits : null };
 }
 
-module.exports = { parseTranscript, computeGpa, GRADE_POINTS };
+const parserApi = { parseTranscript, computeGpa, GRADE_POINTS };
+if (typeof module !== 'undefined') module.exports = parserApi;
+if (typeof window !== 'undefined') window.TranscriptParser = parserApi;

@@ -1,8 +1,24 @@
-# Biology Advising Tool: engine
+# Biology Advising Tool
 
-Checks a student's courses against the Biological Sciences major rules. No student data is stored anywhere; everything runs in memory.
+Checks a student's courses against the Biological Sciences major rules. No student data is stored anywhere; everything runs in the browser's memory.
+
+## Using it
+
+Open the site (GitHub Pages, see below), drop in an unofficial transcript PDF, and read the audit. **Try a made-up demo student** shows the page without a real transcript.
+
+The first tile, **Transcript read**, compares the GPA the tool computes with the one printed on the transcript. If it says *Mismatch*, a row was misread; don't trust that audit.
+
+The page's security policy blocks every request to another site, so transcript data can't leave the browser. Only the page's own files and the pdf.js library load.
+
+Opening `index.html` by double-clicking won't load the rules (browsers block that); use the website, or run `npx serve` in this folder and open the address it prints.
+
+### Publishing with GitHub Pages
+
+Repository **Settings → Pages → Build and deployment**: Source *Deploy from a branch*, branch `main`, folder `/ (root)`. The site appears at `https://<user>.github.io/advising/` after a minute.
 
 ## Files
+
+- `index.html`, `app.js`, `app.css`: the audit page. `pdf-text.js` reads the PDF; `demo-student.js` is the made-up example.
 
 - `rules-2026.json`: the program rules (requirements, electives, conflicts, prereqs, grade policy). Entries marked `"verify": true` still need checking. `open_questions` at the bottom lists what to ask.
 - `parser.js`: reads the text pdf.js pulls from a Rutgers unofficial transcript and returns terms and courses.

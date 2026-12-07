@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Student data can't leave this page: the browser refuses any request to another site.
+     Only this site's own files (the rules) and the pdf.js library may load. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Biology Major Audit</title>
+<link rel="stylesheet" href="app.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="parser.js"></script>
+<script src="engine.js"></script>
+<script src="pdf-text.js"></script>
+<script src="demo-student.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Biology Major Audit</h1>
+    <p class="sub" id="rulesInfo">Loading rules…</p>
+  </div>
+  <div class="privacy">Runs entirely in this browser. Nothing is uploaded or saved; close the tab and it's gone.</div>
+</header>
+
+<main>
+  <section id="start" class="start">
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a transcript PDF">
+      <strong>Drop an unofficial transcript PDF here</strong>
+      <span>or click to choose one</span>
+      <input type="file" id="file" accept="application/pdf" hidden>
+    </div>
+    <div class="start-actions">
+      <button type="button" id="demoBtn" class="link-btn">Try a made-up demo student</button>
+      <label class="link-btn" id="rulesPickLabel" hidden>Load rules file… <input type="file" id="rulesFile" accept="application/json" hidden></label>
+    </div>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="results" hidden>
+    <div class="results-head">
+      <h2 id="studentLabel"></h2>
+      <button type="button" id="clearBtn">Clear</button>
+    </div>
+    <div id="summary" class="summary"></div>
+    <div id="warnings"></div>
+    <div class="cols">
+      <div>
+        <h3>Core requirements</h3>
+        <div id="core"></div>
+      </div>
+      <div>
+        <h3>Life science electives</h3>
+        <div id="electives"></div>
+      </div>
+    </div>
+    <h3>What they can take next</h3>
+    <div id="next"></div>
+    <details class="transcript">
+      <summary>Courses as read from the transcript</summary>
+      <div id="transcript"></div>
+    </details>
+  </section>
+</main>
+<footer class="foot">This is an advising aid. Degree Navigator remains the official record for graduation.</footer>
+<script src="app.js"></script>
+</body>
+</html>
