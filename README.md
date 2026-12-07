@@ -20,6 +20,7 @@ Repository **Settings → Pages → Build and deployment**: Source *Deploy from 
 
 - `index.html`, `app.js`, `app.css`: the audit page. `map.js` draws the prereq map; `pdf-text.js` reads the PDF; `demo-student.js` is the made-up example.
 
+- `interests.json`: 20 career goals and subject interests, each with suggested electives, core-course choices and courses outside the major. A draft for advisor review; readable version in `docs/interests.md`. Rebuilt by `tools/build_interests.py`.
 - `rules-2026.json`: the program rules (requirements, electives, conflicts, prereqs, grade policy). Entries marked `"verify": true` still need checking. `open_questions` at the bottom lists what to ask.
 - `parser.js`: reads the text pdf.js pulls from a Rutgers unofficial transcript and returns terms and courses.
 - `engine.js`: the audit. `audit(rules, terms)` returns the core checklist, elective checks, BioSci GPA, D-grade count, warnings, and what the student can take next.

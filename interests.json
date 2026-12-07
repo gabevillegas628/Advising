@@ -1,0 +1,734 @@
+{
+  "_about": {
+    "what": "Career goals and subject interests for advising. \"key\" = strongly suggested electives, \"related\" = worth a look. Course codes must exist in the rules file.",
+    "status": "Draft by Claude (2026-12-07) from the listed sources; needs an advisor's review. Entries with \"verify\": true are course numbers not confirmed from a Rutgers source.",
+    "version": "2026-12-07 draft 1"
+  },
+  "interests": [
+    {
+      "id": "med-dent",
+      "name": "Medicine & dentistry (MD, DO, DMD)",
+      "kind": "career",
+      "description": "Medical and dental school. The MCAT covers biochemistry, psychology and sociology on top of the major's core.",
+      "key": [
+        "01:694:395",
+        "01:694:407",
+        "01:146:356",
+        "01:146:357",
+        "01:447:390",
+        "01:146:474"
+      ],
+      "related": [
+        "01:694:408",
+        "01:146:322",
+        "01:377:223",
+        "01:146:456",
+        "01:146:245",
+        "01:146:447",
+        "01:447:356",
+        "01:447:392",
+        "01:146:328",
+        "11:067:490",
+        "01:146:472",
+        "11:709:400",
+        "01:694:313",
+        "11:115:301",
+        "11:115:313"
+      ],
+      "core_choices": [
+        "Take Organic Chemistry II (01:160:308); don't use the substitution",
+        "Basic Statistics for Research (01:960:401) for the second math course"
+      ],
+      "outside_major": [
+        {
+          "code": "01:830:101",
+          "title": "General Psychology",
+          "why": "MCAT behavioral sciences section"
+        },
+        {
+          "code": "01:920:101",
+          "title": "Introduction to Sociology",
+          "why": "MCAT behavioral sciences section",
+          "verify": true
+        }
+      ],
+      "notes": [
+        "Only one biochemistry course counts (01:694:395 or 407); either covers the MCAT's biochemistry content",
+        "Dental schools commonly also expect microbiology and anatomy/physiology"
+      ],
+      "sources": [
+        "https://hpo.rutgers.edu/",
+        "https://www.brandeis.edu/academic-services/pre-health-advising/prepare/guides/2025/pre-med-planning-guide-2026.docx.pdf"
+      ]
+    },
+    {
+      "id": "pa",
+      "name": "Physician assistant",
+      "kind": "career",
+      "description": "PA programs want anatomy, physiology, microbiology and biochemistry, plus extra upper-level biology.",
+      "key": [
+        "01:377:223",
+        "01:146:356",
+        "01:447:390",
+        "01:694:395",
+        "01:694:407"
+      ],
+      "related": [
+        "01:377:224",
+        "01:146:357",
+        "11:067:300",
+        "11:680:390",
+        "01:146:322",
+        "01:146:474",
+        "01:447:392",
+        "11:067:490",
+        "01:146:456"
+      ],
+      "core_choices": [
+        "Basic Statistics for Research (01:960:401) for the second math course"
+      ],
+      "outside_major": [
+        {
+          "code": "01:830:101",
+          "title": "General Psychology",
+          "why": "Common PA prerequisite"
+        },
+        {
+          "code": null,
+          "title": "Medical terminology course",
+          "why": "Recommended by the Rutgers HPO for pre-PA"
+        }
+      ],
+      "notes": [
+        "Rutgers SHP PA program: Human Anatomy (01:377:223), Physiology (01:146:356 or 11:067:300), General Microbiology (01:447:390 or 11:680:390), biochemistry, plus at least 6 more upper-level biology credits"
+      ],
+      "sources": [
+        "https://hpo.rutgers.edu/special-programs/academic-programs/ba-ms-physician-assistant",
+        "https://hpo.rutgers.edu/faqs/faqs-for-post-bacc-students"
+      ]
+    },
+    {
+      "id": "pt-ot",
+      "name": "Physical & occupational therapy",
+      "kind": "career",
+      "description": "DPT and OT programs center on anatomy, physiology and exercise science, plus psychology.",
+      "key": [
+        "01:377:223",
+        "01:377:224",
+        "01:146:356",
+        "01:146:357",
+        "01:377:370",
+        "01:377:371"
+      ],
+      "related": [
+        "01:146:245",
+        "01:146:447",
+        "01:146:456",
+        "01:146:322",
+        "11:067:391"
+      ],
+      "core_choices": [
+        "Basic Statistics for Research (01:960:401) for the second math course",
+        "Physics with labs (01:750:203-206) is usually required; the major already includes it"
+      ],
+      "outside_major": [
+        {
+          "code": "01:830:101",
+          "title": "General Psychology",
+          "why": "Required by most DPT/OT programs"
+        },
+        {
+          "code": "01:830:271",
+          "title": "Developmental Psychology",
+          "why": "Often required or recommended",
+          "verify": true
+        },
+        {
+          "code": "01:830:340",
+          "title": "Abnormal Psychology",
+          "why": "Often required or recommended",
+          "verify": true
+        }
+      ],
+      "notes": [
+        "Rutgers' own DPT 4+2.5 pathway runs through the Exercise Science major; Biology majors apply to DPT programs through PTCAS"
+      ],
+      "sources": [
+        "https://rudpt43.rutgers.edu/",
+        "https://shp.rutgers.edu/doctor-of-physical-therapy"
+      ]
+    },
+    {
+      "id": "vet",
+      "name": "Veterinary medicine",
+      "kind": "career",
+      "description": "Vet school: animal biology, microbiology, upper-level biochemistry, and both semesters of organic chemistry.",
+      "key": [
+        "11:067:327",
+        "11:067:300",
+        "11:067:391",
+        "11:067:404",
+        "01:447:390",
+        "01:694:407",
+        "11:115:403",
+        "11:370:406"
+      ],
+      "related": [
+        "01:694:395",
+        "11:067:450",
+        "01:146:474",
+        "01:447:392",
+        "01:146:328",
+        "11:216:441",
+        "11:216:325",
+        "11:067:490",
+        "11:680:390",
+        "11:067:492",
+        "11:115:404"
+      ],
+      "core_choices": [
+        "Take Organic Chemistry II (01:160:308): required for pre-vet"
+      ],
+      "outside_major": [
+        {
+          "code": "11:067:142",
+          "title": "Animal Science",
+          "why": "Gateway to the Animal Science pre-vet courses",
+          "verify": true
+        },
+        {
+          "code": "11:067:330",
+          "title": "Animal Nutrition",
+          "why": "Part of Rutgers' pre-vet option; many vet schools want animal nutrition"
+        },
+        {
+          "code": "11:067:331",
+          "title": "Animal Nutrition Laboratory",
+          "why": "Goes with 11:067:330"
+        }
+      ],
+      "notes": [
+        "Most Rutgers pre-vet students are Animal Science majors, but any major works if the vet-school prerequisites are done",
+        "Animal experience hours matter as much as courses"
+      ],
+      "sources": [
+        "https://animalsciences.rutgers.edu/undergraduate/vet.html",
+        "https://catalogs.rutgers.edu/generated/nb-ug_2224/pg806.html"
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy (PharmD)",
+      "kind": "career",
+      "description": "PharmD programs want anatomy & physiology, microbiology, biochemistry, statistics and economics.",
+      "key": [
+        "01:146:356",
+        "01:377:223",
+        "01:447:390",
+        "01:694:395",
+        "01:694:407"
+      ],
+      "related": [
+        "01:146:357",
+        "01:146:474",
+        "11:115:422",
+        "01:447:345",
+        "01:694:408",
+        "11:067:491",
+        "11:115:301"
+      ],
+      "core_choices": [
+        "Basic Statistics for Research (01:960:401) for the second math course"
+      ],
+      "outside_major": [
+        {
+          "code": "01:220:102",
+          "title": "Introduction to Microeconomics",
+          "why": "Rutgers PharmD prerequisite",
+          "verify": true
+        }
+      ],
+      "notes": [
+        "Rutgers lets Systems Physiology (01:146:356) stand in for Human Anatomy & Physiology in the PharmD prerequisites",
+        "Rutgers' PharmD is a 0-6 program; Biology majors usually apply as transfers or after graduating, so check the Ernest Mario School's current rules"
+      ],
+      "sources": [
+        "https://newbrunswick-undergrad-25-26.catalogs.rutgers.edu/pages/clMviJDWA3xqB4ezrcyU",
+        "https://pharmacy.rutgers.edu/pharmd-preprofessional-requirements/"
+      ]
+    },
+    {
+      "id": "genetic-counseling",
+      "name": "Genetic counseling",
+      "kind": "career",
+      "description": "Master's programs in genetic counseling look for human and medical genetics, statistics, psychology and counseling experience.",
+      "key": [
+        "01:447:354",
+        "01:447:451",
+        "01:447:245",
+        "01:447:484",
+        "01:447:356"
+      ],
+      "related": [
+        "01:447:302",
+        "01:447:370",
+        "01:447:460",
+        "01:694:408",
+        "11:115:423",
+        "01:146:474"
+      ],
+      "core_choices": [
+        "Basic Statistics for Research (01:960:401) for the second math course"
+      ],
+      "outside_major": [
+        {
+          "code": "01:830:101",
+          "title": "General Psychology",
+          "why": "Required by Rutgers' Genetic Counseling Certificate and most programs"
+        }
+      ],
+      "notes": [
+        "Rutgers' Genetic Counseling Certificate (with the 01:447:488 rotation) is only open to Genetics majors",
+        "Crisis-hotline volunteering is expected for applicants"
+      ],
+      "sources": [
+        "https://genetics.rutgers.edu/academics/undergraduate/certificates/genetic-counseling"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Research & graduate school (PhD)",
+      "kind": "career",
+      "description": "Lab experience is what counts most; take research courses early and consider honors.",
+      "key": [
+        "01:119:307",
+        "01:119:308",
+        "01:119:406",
+        "01:119:407",
+        "01:119:408",
+        "01:119:409",
+        "01:694:315",
+        "01:447:315",
+        "01:447:465"
+      ],
+      "related": [
+        "01:694:408",
+        "01:694:412",
+        "01:694:413",
+        "01:146:471",
+        "01:447:302",
+        "11:115:413",
+        "11:115:414",
+        "01:694:214",
+        "01:694:215",
+        "01:694:316",
+        "01:119:201",
+        "01:119:202",
+        "01:146:350"
+      ],
+      "core_choices": [
+        "Calculus II (01:640:136) or statistics; quantitative skills help in any PhD program"
+      ],
+      "outside_major": [],
+      "notes": [
+        "Research courses need a 2.8 GPA; only one research course counts as a lab, and out-of-classroom credit caps at 6"
+      ],
+      "sources": [
+        "https://biology.rutgers.edu/academics/undergraduate/research"
+      ]
+    },
+    {
+      "id": "biotech",
+      "name": "Biotech & pharmaceutical industry",
+      "kind": "career",
+      "description": "Hands-on molecular techniques, genetics and data skills; internships open doors.",
+      "key": [
+        "11:126:427",
+        "11:126:481",
+        "11:126:482",
+        "01:694:408",
+        "01:447:345",
+        "01:694:412",
+        "11:126:444"
+      ],
+      "related": [
+        "11:126:383",
+        "11:115:413",
+        "11:115:414",
+        "11:067:430",
+        "01:694:390",
+        "11:680:494",
+        "01:119:205",
+        "16:137:653",
+        "16:137:654",
+        "16:137:655",
+        "11:115:404"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [
+        "An internship (01:119:205) or the MBS externship counts toward the major (up to 3 credits)"
+      ],
+      "sources": [
+        "https://biology.rutgers.edu/internships-and-careers",
+        "https://biology.rutgers.edu/academics/undergraduate/research"
+      ]
+    },
+    {
+      "id": "public-health",
+      "name": "Public health & epidemiology",
+      "kind": "career",
+      "description": "Infectious disease, environmental health and statistics; Rutgers has a BA/MPH pathway.",
+      "key": [
+        "01:447:390",
+        "01:447:392",
+        "01:447:356",
+        "11:680:475"
+      ],
+      "related": [
+        "01:146:474",
+        "01:146:328",
+        "11:709:400",
+        "11:709:401",
+        "11:115:422",
+        "11:370:406",
+        "11:126:407",
+        "01:447:354",
+        "11:216:451"
+      ],
+      "core_choices": [
+        "Basic Statistics for Research (01:960:401) for the second math course"
+      ],
+      "outside_major": [],
+      "notes": [
+        "Rutgers School of Public Health offers a BA/MPH program for undergraduates"
+      ],
+      "sources": [
+        "https://biology.rutgers.edu/internships-and-careers"
+      ]
+    },
+    {
+      "id": "forensics",
+      "name": "Forensic science",
+      "kind": "career",
+      "description": "Forensic Science I and II (Criminal Justice) plus supporting biology.",
+      "key": [
+        "01:202:351",
+        "01:202:352",
+        "11:370:414"
+      ],
+      "related": [
+        "11:115:422",
+        "01:146:322",
+        "01:377:223",
+        "01:694:408",
+        "01:447:302"
+      ],
+      "core_choices": [],
+      "outside_major": [
+        {
+          "code": "01:202:201",
+          "title": "Introduction to Criminal Justice",
+          "why": "Prerequisite for 01:202:351"
+        },
+        {
+          "code": "01:202:205",
+          "title": "Criminal Procedure",
+          "why": "Prerequisite for 01:202:351"
+        }
+      ],
+      "notes": [],
+      "sources": [
+        "https://crimjust.rutgers.edu/academics/program-info/courses-syllabi/course-descriptions/course-descriptions/197-01-202-351-forensic-science-i"
+      ]
+    },
+    {
+      "id": "teaching",
+      "name": "Teaching (high school biology)",
+      "kind": "career",
+      "description": "Breadth across cell, genetics, evolution, ecology and physiology; Rutgers has a 5-year BA/MS with teacher certification.",
+      "key": [
+        "01:146:270",
+        "11:216:251",
+        "11:216:351",
+        "11:216:352",
+        "01:146:356"
+      ],
+      "related": [
+        "01:146:245",
+        "01:694:395",
+        "11:216:240",
+        "11:776:382",
+        "01:447:390",
+        "01:447:356"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [
+        "Spreading electives across all four distribution groups is good preparation for teaching the whole curriculum",
+        "Rutgers Graduate School of Education: 5-year BA/MS/teacher certification program"
+      ],
+      "sources": [
+        "https://biology.rutgers.edu/internships-and-careers"
+      ]
+    },
+    {
+      "id": "neuro",
+      "name": "Neuroscience & behavior",
+      "kind": "subject",
+      "description": "How nervous systems work, from synapses to behavior.",
+      "key": [
+        "01:146:245",
+        "01:146:445",
+        "01:146:447",
+        "01:146:465",
+        "01:447:484",
+        "01:447:460"
+      ],
+      "related": [
+        "01:146:295",
+        "01:146:356",
+        "11:216:441",
+        "11:216:240",
+        "11:216:269",
+        "11:067:410"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [],
+      "sources": []
+    },
+    {
+      "id": "micro",
+      "name": "Microbiology & infectious disease",
+      "kind": "subject",
+      "description": "Bacteria, viruses and parasites, and how they cause disease.",
+      "key": [
+        "01:447:390",
+        "11:680:390",
+        "01:447:392",
+        "11:680:490",
+        "11:680:475",
+        "11:126:407"
+      ],
+      "related": [
+        "01:146:328",
+        "01:146:329",
+        "11:680:480",
+        "11:680:481",
+        "11:680:491",
+        "11:680:492",
+        "11:680:494",
+        "11:375:411",
+        "11:375:312",
+        "01:146:474"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [],
+      "sources": []
+    },
+    {
+      "id": "immuno-cancer",
+      "name": "Immunology & cancer biology",
+      "kind": "subject",
+      "description": "The immune system and how cells go wrong.",
+      "key": [
+        "01:146:474",
+        "01:146:475",
+        "01:146:476",
+        "01:447:245",
+        "01:694:492"
+      ],
+      "related": [
+        "01:694:411",
+        "01:694:413",
+        "01:146:473",
+        "11:067:490",
+        "01:447:356"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [],
+      "sources": []
+    },
+    {
+      "id": "molecular",
+      "name": "Molecular & cell biology, genetics",
+      "kind": "subject",
+      "description": "Genes, proteins and cells: how they work and are regulated.",
+      "key": [
+        "01:146:270",
+        "01:694:408",
+        "01:694:411",
+        "01:694:413",
+        "01:146:473",
+        "01:146:481",
+        "01:447:451"
+      ],
+      "related": [
+        "01:694:412",
+        "01:146:471",
+        "01:447:370",
+        "01:146:472",
+        "11:126:481",
+        "11:126:482",
+        "11:115:423",
+        "01:447:352",
+        "01:447:486",
+        "01:447:470",
+        "01:694:421",
+        "11:067:492",
+        "01:146:350"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [],
+      "sources": []
+    },
+    {
+      "id": "computational",
+      "name": "Computational biology & bioinformatics",
+      "kind": "subject",
+      "description": "Analyzing biological data with code and statistics.",
+      "key": [
+        "01:447:302",
+        "01:447:303",
+        "01:694:390",
+        "11:126:383",
+        "01:447:203"
+      ],
+      "related": [
+        "01:447:451",
+        "11:115:423",
+        "11:680:480",
+        "01:447:352"
+      ],
+      "core_choices": [
+        "Calculus II (01:640:136) or Basic Statistics (01:960:401); statistics is the more useful of the two here"
+      ],
+      "outside_major": [
+        {
+          "code": "01:198:111",
+          "title": "Introduction to Computer Science",
+          "why": "Programming foundation",
+          "verify": true
+        }
+      ],
+      "notes": [
+        "The Genetics department's Certificate in Computational Genetics is open to Genetics majors only"
+      ],
+      "sources": [
+        "https://catalogs.rutgers.edu/generated/nb-ug_current/pg431.html"
+      ]
+    },
+    {
+      "id": "ecology",
+      "name": "Ecology, evolution & conservation",
+      "kind": "subject",
+      "description": "Populations, ecosystems, evolution and protecting them.",
+      "key": [
+        "11:216:351",
+        "11:216:352",
+        "11:216:251",
+        "11:216:317",
+        "11:216:451",
+        "11:216:464",
+        "11:216:487"
+      ],
+      "related": [
+        "11:216:332",
+        "01:447:352",
+        "01:447:486",
+        "11:216:269",
+        "11:370:320",
+        "11:375:453",
+        "11:216:411",
+        "01:447:470"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [],
+      "sources": []
+    },
+    {
+      "id": "marine",
+      "name": "Marine & aquatic biology",
+      "kind": "subject",
+      "description": "Ocean and freshwater life.",
+      "key": [
+        "11:628:321",
+        "11:628:462",
+        "11:216:324"
+      ],
+      "related": [
+        "11:216:351",
+        "11:216:325",
+        "11:216:464"
+      ],
+      "core_choices": [],
+      "outside_major": [
+        {
+          "code": "11:628:320",
+          "title": "Dynamics of Marine Ecosystems",
+          "why": "Prerequisite for 11:628:462 (outside the approved elective list)"
+        }
+      ],
+      "notes": [],
+      "sources": []
+    },
+    {
+      "id": "plant",
+      "name": "Plant biology & agriculture",
+      "kind": "subject",
+      "description": "Plant physiology, pathology, ecology and plant biotech.",
+      "key": [
+        "11:776:382",
+        "11:776:302",
+        "11:776:311",
+        "11:216:332",
+        "11:216:411",
+        "11:216:412",
+        "11:776:452",
+        "11:126:413"
+      ],
+      "related": [
+        "11:776:405",
+        "11:375:453",
+        "11:370:380",
+        "11:370:381"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [],
+      "sources": []
+    },
+    {
+      "id": "zoology",
+      "name": "Animals & zoology (incl. insects)",
+      "kind": "subject",
+      "description": "Animal diversity, anatomy and behavior.",
+      "key": [
+        "11:216:323",
+        "11:216:324",
+        "11:216:325",
+        "11:216:441",
+        "11:370:381",
+        "11:067:391"
+      ],
+      "related": [
+        "11:628:321",
+        "11:216:240",
+        "11:216:269",
+        "11:216:360",
+        "11:370:403",
+        "11:370:320",
+        "11:067:327"
+      ],
+      "core_choices": [],
+      "outside_major": [],
+      "notes": [],
+      "sources": []
+    }
+  ]
+}

@@ -192,3 +192,15 @@ test('missing prereqs report the shortest route', () => {
   assert.equal(r.ok, false);
   assert.deepEqual(r.missing, ['01:160:162', '01:160:171']);
 });
+
+// ---------- Interests file ----------
+test('every course in interests.json is an approved elective in the rules', () => {
+  const interests = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'interests.json')));
+  const bad = [];
+  for (const it of interests.interests) {
+    for (const code of [...it.key, ...it.related]) {
+      if (!rules.courses[code] || !rules.courses[code].elective) bad.push(`${it.id}: ${code}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
