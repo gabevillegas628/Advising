@@ -1,0 +1,1564 @@
+{
+  "_about": {
+    "program": "Biological Sciences major (119), Rutgers-New Brunswick (SAS & SEBS)",
+    "rules_version": "2026-12-07 draft 2",
+    "applies_to_catalog": "Current (elective sheet dated March 2026). Older catalogs used 01:119:101/102 in place of 115/116.",
+    "sources": [
+      "https://biology.rutgers.edu/academics/undergraduate/major-in-biological-sciences",
+      "https://biology.rutgers.edu/images/2026%20uploads/REVISED%20ELECTIVE%20SHEET%20MARCH%202026.pdf"
+    ],
+    "contains_student_data": false,
+    "notes_for_editing": [
+      "Anything marked \"verify\": true was NOT in the published sources and needs checking against the catalog or the outgoing advisor.",
+      "Course level (100/200/300/400) is derived from the course number by the app, not stored.",
+      "Credits on a student's transcript override the credits listed here (matters for variable-credit courses)."
+    ]
+  },
+  "entry_requirements": {
+    "min_grade": "C",
+    "courses": [
+      "01:119:115",
+      "01:119:116"
+    ],
+    "alternatives": [
+      [
+        "01:119:101",
+        "01:119:102"
+      ]
+    ],
+    "also_accepted": "Transfer or AP credit for the General Biology series",
+    "open_to_schools": [
+      "SAS",
+      "SEBS"
+    ]
+  },
+  "grade_policy": {
+    "max_D_grades_in_major": 2,
+    "biosci_gpa": {
+      "min": 2.0,
+      "includes": [
+        "01:119:115",
+        "01:119:116",
+        "01:119:117",
+        "01:447:380",
+        "ALL_LIFE_SCIENCE_ELECTIVES"
+      ],
+      "required_to_graduate": true
+    },
+    "pass_fail_counts": false,
+    "pass_fail_exception": "COVID-era semesters",
+    "independent_study_or_research_min_overall_gpa": 2.8,
+    "grade_points": {
+      "A": 4,
+      "B+": 3.5,
+      "B": 3,
+      "C+": 2.5,
+      "C": 2,
+      "D": 1,
+      "F": 0
+    },
+    "passing_grades": [
+      "A",
+      "B+",
+      "B",
+      "C+",
+      "C",
+      "D"
+    ],
+    "not_completed_grades": [
+      "F",
+      "W",
+      "NC",
+      "INC",
+      "IN"
+    ],
+    "pass_fail_grades": [
+      "P",
+      "PA",
+      "S"
+    ],
+    "repeats_in_gpa": {
+      "value": "all_attempts",
+      "verify": true,
+      "_verify_note": "Check Rutgers repeat policy; sample transcript only had a W then a C."
+    }
+  },
+  "other_policies": {
+    "summer_min_weeks": 5,
+    "online_courses": "case by case",
+    "electives_max_age_years_at_graduation": 10,
+    "coop_credits_count": "only with prior approval from Office of Undergraduate Instruction",
+    "residency": {
+      "scope": "General Biology + Genetics + life science electives",
+      "min_credits_in_residence_RU_NB": 20,
+      "max_credits_from_outside_RU_NB": 16
+    },
+    "transfer": "Transfer courses must be evaluated by a Bio advisor; college-level acceptance does not mean it counts for the major.",
+    "double_major": {
+      "rule": "At least four 3+ credit life science electives not applied to the other major",
+      "min_unshared_electives": 4,
+      "min_credits_each": 3,
+      "warning": "Degree Navigator may not reflect this restriction."
+    }
+  },
+  "core_requirements": [
+    {
+      "id": "R1",
+      "name": "General Biology",
+      "suggested_year": "1",
+      "slots": [
+        {
+          "name": "General Biology I",
+          "options": [
+            [
+              "01:119:115"
+            ],
+            [
+              "01:119:101"
+            ]
+          ]
+        },
+        {
+          "name": "General Biology II",
+          "options": [
+            [
+              "01:119:116"
+            ],
+            [
+              "01:119:102"
+            ]
+          ]
+        },
+        {
+          "name": "Biological Research Lab",
+          "options": [
+            [
+              "01:119:117"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "name": "General Chemistry",
+      "suggested_year": "1",
+      "slots": [
+        {
+          "name": "General Chemistry I",
+          "options": [
+            [
+              "01:160:161"
+            ]
+          ]
+        },
+        {
+          "name": "General Chemistry II",
+          "options": [
+            [
+              "01:160:162"
+            ]
+          ]
+        },
+        {
+          "name": "Intro to Experimentation",
+          "options": [
+            [
+              "01:160:171"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "name": "Organic Chemistry",
+      "suggested_year": "2-3",
+      "slots": [
+        {
+          "name": "Organic Chemistry I",
+          "options": [
+            [
+              "01:160:307"
+            ]
+          ]
+        },
+        {
+          "name": "Organic Chemistry II",
+          "options": [
+            [
+              "01:160:308"
+            ]
+          ],
+          "advisor_substitution": {
+            "allowed": true,
+            "with": "One 3+ credit 300-400 level life science elective (or other alternative) with advisor approval",
+            "substitute_cannot_count_elsewhere_in_major": true
+          }
+        },
+        {
+          "name": "Organic Chemistry Lab",
+          "options": [
+            [
+              "01:160:311"
+            ],
+            [
+              "01:160:313",
+              "01:160:314"
+            ]
+          ],
+          "note": "313+314 are summer only",
+          "possible_equivalents": [
+            "01:160:309"
+          ],
+          "possible_equivalents_note": "01:160:309 Organic Chem Lab (2.5 cr) seen on a real transcript; not in published Bio rules. Confirm whether it counts."
+        }
+      ]
+    },
+    {
+      "id": "R4_R5",
+      "name": "Physics + Physics Labs",
+      "suggested_year": "2-3",
+      "slots": [
+        {
+          "name": "Physics I + lab",
+          "options": [
+            [
+              "01:750:203",
+              "01:750:205"
+            ],
+            [
+              "01:750:193"
+            ],
+            [
+              "01:750:201"
+            ]
+          ]
+        },
+        {
+          "name": "Physics II + lab",
+          "options": [
+            [
+              "01:750:204",
+              "01:750:206"
+            ],
+            [
+              "01:750:194"
+            ],
+            [
+              "01:750:202"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "name": "Math / Statistics",
+      "slots": [
+        {
+          "name": "Calculus I",
+          "options": [
+            [
+              "01:640:135"
+            ],
+            [
+              "01:640:151"
+            ]
+          ]
+        },
+        {
+          "name": "Second math/stats course",
+          "options": [
+            [
+              "01:960:401"
+            ],
+            [
+              "01:640:136"
+            ],
+            [
+              "01:160:152"
+            ],
+            [
+              "01:960:379"
+            ],
+            [
+              "01:960:211",
+              "01:960:212"
+            ]
+          ],
+          "recommended": "01:960:401"
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "name": "Genetics",
+      "suggested_year": "2-3",
+      "slots": [
+        {
+          "name": "Genetics",
+          "options": [
+            [
+              "01:447:380"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "elective_requirements": {
+    "id": "R8_R10",
+    "name": "Life Science Electives",
+    "pool": "courses where elective = true",
+    "exclude": [
+      "01:447:380"
+    ],
+    "min_total_credits": 24,
+    "min_credits_300_400": 18,
+    "max_200_level_courses": 2,
+    "max_200_level_credits": 6,
+    "allow_100_level": false,
+    "distribution": {
+      "rule": "At least one 3+ credit course from each group",
+      "min_credits_per_course": 3,
+      "groups": {
+        "Cell Bio & Neuro (146)": {
+          "subjects": [
+            "01:146"
+          ]
+        },
+        "Genetics (447)": {
+          "subjects": [
+            "01:447"
+          ],
+          "extra_courses": [
+            "11:680:390"
+          ]
+        },
+        "MBB / Biochem (694/115)": {
+          "subjects": [
+            "01:694",
+            "11:115"
+          ]
+        },
+        "Ecology & Evolution (216)": {
+          "subjects": [
+            "11:216"
+          ]
+        }
+      }
+    },
+    "labs": {
+      "required": 3,
+      "must_be_300_400_level": true,
+      "max_satisfied_by_experiential": 1,
+      "independent_study_counts_as_lab": false
+    },
+    "out_of_classroom": {
+      "max_credits": 6,
+      "internship_or_externship_max_credits": 3
+    }
+  },
+  "conflict_sets": {
+    "_rule": "Credit is given for only one course in each set.",
+    "Anatomy": [
+      [
+        "01:377:223",
+        "01:377:224"
+      ],
+      [
+        "11:067:391"
+      ]
+    ],
+    "Animal Behavior": [
+      [
+        "11:216:269"
+      ],
+      [
+        "11:216:441"
+      ]
+    ],
+    "Biochemistry": [
+      [
+        "01:694:301"
+      ],
+      [
+        "01:694:395"
+      ],
+      [
+        "01:694:407"
+      ],
+      [
+        "11:115:301"
+      ],
+      [
+        "11:115:403"
+      ]
+    ],
+    "Biochemistry Lab": [
+      [
+        "01:694:313"
+      ],
+      [
+        "11:115:313"
+      ]
+    ],
+    "Evolution": [
+      [
+        "11:216:251"
+      ],
+      [
+        "11:216:486"
+      ]
+    ],
+    "Genomes": [
+      [
+        "01:447:451"
+      ],
+      [
+        "11:680:480"
+      ],
+      [
+        "11:216:423"
+      ],
+      [
+        "11:115:423"
+      ]
+    ],
+    "MBB/GEN Research": [
+      [
+        "01:694:214"
+      ],
+      [
+        "01:694:215"
+      ],
+      [
+        "01:694:315"
+      ],
+      [
+        "01:694:316"
+      ]
+    ],
+    "Microbiology": [
+      [
+        "01:447:390"
+      ],
+      [
+        "11:680:390"
+      ]
+    ],
+    "Molecular Biology": [
+      [
+        "01:694:408"
+      ],
+      [
+        "11:126:481"
+      ]
+    ],
+    "Parasitology": [
+      [
+        "01:146:328"
+      ],
+      [
+        "11:067:404"
+      ]
+    ],
+    "Physiology": [
+      [
+        "01:146:356"
+      ],
+      [
+        "11:067:300"
+      ]
+    ],
+    "Physiology Lab": [
+      [
+        "01:146:357"
+      ],
+      [
+        "11:067:300"
+      ]
+    ]
+  },
+  "courses": {
+    "01:119:115": {
+      "title": "General Biology I",
+      "cr": 4
+    },
+    "01:119:116": {
+      "title": "General Biology II",
+      "cr": 4,
+      "prereqs": [
+        [
+          "01:119:115"
+        ]
+      ],
+      "verify": true
+    },
+    "01:119:117": {
+      "title": "Biological Research Lab",
+      "cr": 2,
+      "prereqs": [],
+      "verify": true
+    },
+    "01:119:101": {
+      "title": "General Biology I (older catalogs)",
+      "cr": 4,
+      "legacy": true
+    },
+    "01:119:102": {
+      "title": "General Biology II (older catalogs)",
+      "cr": 4,
+      "legacy": true
+    },
+    "01:160:161": {
+      "title": "General Chemistry I",
+      "cr": 4
+    },
+    "01:160:162": {
+      "title": "General Chemistry II",
+      "cr": 4,
+      "prereqs": [
+        [
+          "01:160:161"
+        ]
+      ],
+      "verify": true
+    },
+    "01:160:171": {
+      "title": "Intro to Experimentation",
+      "cr": 1,
+      "coreqs": [],
+      "verify": true
+    },
+    "01:160:307": {
+      "title": "Organic Chemistry I",
+      "cr": 4,
+      "prereqs": [
+        [
+          "01:160:162"
+        ]
+      ],
+      "verify": true
+    },
+    "01:160:308": {
+      "title": "Organic Chemistry II",
+      "cr": 4,
+      "prereqs": [
+        [
+          "01:160:307"
+        ]
+      ],
+      "verify": true
+    },
+    "01:160:311": {
+      "title": "Organic Chemistry Lab",
+      "cr": 2,
+      "prereqs": [
+        [
+          "01:160:307"
+        ]
+      ],
+      "verify": true
+    },
+    "01:160:313": {
+      "title": "Organic Chemistry Lab (summer, part 1)",
+      "cr": null,
+      "verify": true
+    },
+    "01:160:314": {
+      "title": "Organic Chemistry Lab (summer, part 2)",
+      "cr": null,
+      "verify": true
+    },
+    "01:160:152": {
+      "title": "(alt. second math requirement - title to confirm)",
+      "cr": null,
+      "verify": true
+    },
+    "01:750:203": {
+      "title": "General Physics I",
+      "cr": 3,
+      "verify": true,
+      "_verify_note": "math prereq/coreq?"
+    },
+    "01:750:204": {
+      "title": "General Physics II",
+      "cr": 3,
+      "prereqs": [
+        [
+          "01:750:203"
+        ]
+      ],
+      "verify": true
+    },
+    "01:750:205": {
+      "title": "General Physics Lab I",
+      "cr": 1,
+      "coreqs": [
+        [
+          "01:750:203"
+        ]
+      ],
+      "verify": true
+    },
+    "01:750:206": {
+      "title": "General Physics Lab II",
+      "cr": 1,
+      "coreqs": [
+        [
+          "01:750:204"
+        ]
+      ],
+      "verify": true
+    },
+    "01:750:193": {
+      "title": "Physics I (alt, replaces 203+205)",
+      "cr": null,
+      "verify": true
+    },
+    "01:750:194": {
+      "title": "Physics II (alt, replaces 204+206)",
+      "cr": null,
+      "verify": true
+    },
+    "01:750:201": {
+      "title": "Physics I (alt, replaces 203+205)",
+      "cr": null,
+      "verify": true
+    },
+    "01:750:202": {
+      "title": "Physics II (alt, replaces 204+206)",
+      "cr": null,
+      "verify": true
+    },
+    "01:640:135": {
+      "title": "Calculus I",
+      "cr": 4
+    },
+    "01:640:151": {
+      "title": "Calculus I (alt)",
+      "cr": 4
+    },
+    "01:640:136": {
+      "title": "Calculus II",
+      "cr": 4,
+      "prereqs": [
+        [
+          "01:640:135"
+        ],
+        [
+          "01:640:151"
+        ]
+      ],
+      "verify": true
+    },
+    "01:960:401": {
+      "title": "Basic Statistics for Research",
+      "cr": 3,
+      "verify": true,
+      "_verify_note": "title"
+    },
+    "01:960:379": {
+      "title": "(alt. statistics - title to confirm)",
+      "cr": null,
+      "verify": true
+    },
+    "01:960:211": {
+      "title": "Statistics I",
+      "cr": 3
+    },
+    "01:960:212": {
+      "title": "Statistics II",
+      "cr": 3,
+      "prereqs": [
+        [
+          "01:960:211"
+        ]
+      ],
+      "verify": true
+    },
+    "01:447:380": {
+      "title": "Genetics",
+      "cr": 4,
+      "prereqs": [
+        [
+          "01:119:115",
+          "01:119:116"
+        ]
+      ],
+      "verify": true,
+      "_verify_note": "chem prereq too?"
+    },
+    "01:146:245": {
+      "title": "Fundamentals of Neurobiology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:270": {
+      "title": "Fundamentals of Cell Biology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:295": {
+      "title": "Essentials of Cell Biology & Neuroscience",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:322": {
+      "title": "Human Histology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "01:146:328": {
+      "title": "Human Parasitology",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "01:146:329": {
+      "title": "Human Parasitology Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true
+    },
+    "01:146:350": {
+      "title": "Introduction to Light Microscopy Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true
+    },
+    "01:146:356": {
+      "title": "Systems Physiology",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "01:146:357": {
+      "title": "Systems Physiology Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true,
+      "starred": true
+    },
+    "01:146:445": {
+      "title": "Synapses, Neurons, and Circuits",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:447": {
+      "title": "Clinical Neurobiology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:456": {
+      "title": "Advanced Physiology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:465": {
+      "title": "Neurobiology of Pain and Addiction",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:471": {
+      "title": "Advanced Cell Biology Lab",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "01:146:472": {
+      "title": "Developmental Biology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:473": {
+      "title": "Genetic Regulation in Cell Biology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:474": {
+      "title": "Immunology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:475": {
+      "title": "Lab in Immunology",
+      "cr": 1,
+      "elective": true,
+      "lab": true
+    },
+    "01:146:476": {
+      "title": "Honors Immunology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:146:481": {
+      "title": "Protein Dynamics in Cell Biology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:203": {
+      "title": "Honors Computational Genetics",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:245": {
+      "title": "Intro to Cancer",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:302": {
+      "title": "Quantitative Biology & Bioinformatics",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:303": {
+      "title": "Computational Genetics of Big Data",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:315": {
+      "title": "Intro to Research in Genetics",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "01:447:345": {
+      "title": "Quantitative Methods in Drug Discovery and Development",
+      "cr": 1,
+      "elective": true,
+      "lab": true
+    },
+    "01:447:352": {
+      "title": "Genome Evolution",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:354": {
+      "title": "Social, Legal and Ethical Implications of the New Genetics",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:356": {
+      "title": "Evolutionary Medicine",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:370": {
+      "title": "Developmental Genetics",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:390": {
+      "title": "General Microbiology",
+      "cr": 4,
+      "elective": true,
+      "lab": true,
+      "starred": true
+    },
+    "01:447:392": {
+      "title": "Pathogenic Microbiology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:451": {
+      "title": "Genomes",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:460": {
+      "title": "Genetics of Compulsive Behavior",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:465": {
+      "title": "Genetic Approaches and Research Analysis",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:470": {
+      "title": "Evolutionary Developmental Biology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:484": {
+      "title": "Behavioral and Neural Genetics",
+      "cr": 3,
+      "elective": true
+    },
+    "01:447:486": {
+      "title": "Evolutionary Genetics",
+      "cr": 3,
+      "elective": true
+    },
+    "01:694:214": {
+      "title": "Intro to Research in Molecular Biology",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "01:694:215": {
+      "title": "Honors Intro to Research in Molecular Biology",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "01:694:313": {
+      "title": "Intro to Biochem Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true,
+      "starred": true
+    },
+    "01:694:315": {
+      "title": "Intro to MBB Research",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "01:694:316": {
+      "title": "Honors Intro to MBB Research (694/447)",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "01:694:390": {
+      "title": "Introductory Computational Biology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:694:395": {
+      "title": "Biochemistry for Life Sciences",
+      "cr": 3,
+      "elective": true,
+      "starred": true,
+      "prereqs": [],
+      "verify": true
+    },
+    "01:694:407": {
+      "title": "Biochemistry",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "01:694:408": {
+      "title": "Molecular Biology",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "01:694:411": {
+      "title": "Molecular Pathways",
+      "cr": 3,
+      "elective": true
+    },
+    "01:694:412": {
+      "title": "Proteomics and Functional Genomics",
+      "cr": 3,
+      "elective": true
+    },
+    "01:694:413": {
+      "title": "Chromatin and Epigenomics",
+      "cr": 3,
+      "elective": true
+    },
+    "01:694:421": {
+      "title": "Special Topics in Molecular Biology and Biochemistry",
+      "cr": 3,
+      "elective": true
+    },
+    "01:694:492": {
+      "title": "Gene Regulation: Clocks to Cancer",
+      "cr": 3,
+      "elective": true
+    },
+    "11:115:301": {
+      "title": "Intro Biochemistry",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "11:115:313": {
+      "title": "Intro Biochemistry Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true,
+      "starred": true
+    },
+    "11:115:403": {
+      "title": "General Biochemistry I",
+      "cr": 4,
+      "elective": true,
+      "starred": true
+    },
+    "11:115:404": {
+      "title": "General Biochemistry II",
+      "cr": 3,
+      "elective": true,
+      "starred": true,
+      "verify": true,
+      "_verify_note": "sheet prints 'General Biochemistry I' for 404 too"
+    },
+    "11:115:413": {
+      "title": "Experimental Biochemistry I",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "11:115:414": {
+      "title": "Experimental Biochemistry II",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "11:115:422": {
+      "title": "Biochemical Mechanisms of Toxicology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:115:423": {
+      "title": "Fundamentals of Genomics",
+      "cr": 3,
+      "elective": true
+    },
+    "11:216:240": {
+      "title": "Behavioral Biology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:216:251": {
+      "title": "Fundamentals of Evolution",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "11:216:269": {
+      "title": "Evolution of Animal Behavior",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "11:216:317": {
+      "title": "Conservation Ecology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:216:323": {
+      "title": "Ornithology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:216:324": {
+      "title": "Invertebrate Zoology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:216:325": {
+      "title": "Vertebrate Zoology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:216:332": {
+      "title": "Plant Ecology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:216:351": {
+      "title": "Principles of Ecology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:216:352": {
+      "title": "Principles of Ecology Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true
+    },
+    "11:216:360": {
+      "title": "Animal Physiological Ecology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:216:411": {
+      "title": "Plant Diversity & Evolution",
+      "cr": 3,
+      "elective": true
+    },
+    "11:216:412": {
+      "title": "Plant Diversity & Evolution Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true
+    },
+    "11:216:441": {
+      "title": "Animal Behavior",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "11:216:451": {
+      "title": "Climate Change Ecology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:216:464": {
+      "title": "Wildlife Ecology and Conservation",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:216:487": {
+      "title": "Urban Ecology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:377:223": {
+      "title": "Functional Human Anatomy",
+      "cr": 3,
+      "elective": true
+    },
+    "01:377:224": {
+      "title": "Functional Human Anatomy Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": false,
+      "note": "Does NOT count as a lab"
+    },
+    "01:377:370": {
+      "title": "Exercise Physiology",
+      "cr": 3,
+      "elective": true
+    },
+    "01:377:371": {
+      "title": "Exercise Physiology Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true
+    },
+    "11:067:300": {
+      "title": "Integrative Physiology",
+      "cr": 4,
+      "elective": true,
+      "lab": true,
+      "starred": true
+    },
+    "11:067:327": {
+      "title": "Animal Reproduction",
+      "cr": 3,
+      "elective": true
+    },
+    "11:067:391": {
+      "title": "Comparative Mammalian Anatomy",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "11:067:404": {
+      "title": "Animal Diseases",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "11:067:410": {
+      "title": "Neuroendocrinology",
+      "cr": 3,
+      "elective": true,
+      "offered": "even years only"
+    },
+    "11:067:430": {
+      "title": "Animal Micro Techniques and Tissue Culture",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:067:450": {
+      "title": "Endocrinology",
+      "cr": 4,
+      "elective": true,
+      "offered": "restarts Spring 2027"
+    },
+    "11:067:490": {
+      "title": "Pathophysiology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:067:491": {
+      "title": "Reproductive & Developmental Toxicology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:067:492": {
+      "title": "Molecular and Cellular Physiology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:126:383": {
+      "title": "Nucleotide Sequence Analysis",
+      "cr": 3,
+      "elective": true
+    },
+    "11:126:407": {
+      "title": "Comparative Virology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:126:413": {
+      "title": "Plant Molecular Biology",
+      "cr": 3,
+      "elective": true,
+      "offered": "odd years only"
+    },
+    "11:126:427": {
+      "title": "Methods and Applications in Molecular Biology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:126:444": {
+      "title": "Advanced Technologies in Biosciences",
+      "cr": 3,
+      "elective": true,
+      "offered": "odd years only"
+    },
+    "11:126:481": {
+      "title": "Molecular Genetics",
+      "cr": 3,
+      "elective": true,
+      "starred": true
+    },
+    "11:126:482": {
+      "title": "Molecular Genetics Lab",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "01:202:351": {
+      "title": "Forensic Science I",
+      "cr": 4,
+      "elective": true
+    },
+    "01:202:352": {
+      "title": "Forensic Science II",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:370:320": {
+      "title": "Insect Ecology & Evolution",
+      "cr": 3,
+      "elective": true
+    },
+    "11:370:380": {
+      "title": "Insect Biotechnology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:370:381": {
+      "title": "Insect Biology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:370:403": {
+      "title": "Insect Structure and Function",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:370:406": {
+      "title": "Medical & Veterinary Entomology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:370:414": {
+      "title": "Forensic Entomology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:375:312": {
+      "title": "Environmental Microbiology Lab",
+      "cr": 2,
+      "elective": true,
+      "lab": true
+    },
+    "11:375:411": {
+      "title": "Environmental Microbiology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:375:453": {
+      "title": "Soil Ecology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:628:321": {
+      "title": "Ichthyology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:628:462": {
+      "title": "The Biology of Living in the Ocean: Boundary Ecosystems & Processes",
+      "cr": 3,
+      "elective": true
+    },
+    "11:680:390": {
+      "title": "General Microbiology",
+      "cr": 4,
+      "elective": true,
+      "lab": true,
+      "note": "Fulfills the 447 distribution group"
+    },
+    "11:680:475": {
+      "title": "Microbiomes and Health",
+      "cr": 3,
+      "elective": true
+    },
+    "11:680:480": {
+      "title": "Microbial Genomics",
+      "cr": 3,
+      "elective": true
+    },
+    "11:680:481": {
+      "title": "Microbial Physiology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:680:490": {
+      "title": "Molecular Mechanisms of Virulence",
+      "cr": 3,
+      "elective": true
+    },
+    "11:680:491": {
+      "title": "Microbial Ecology and Diversity",
+      "cr": 3,
+      "elective": true
+    },
+    "11:680:492": {
+      "title": "Microbial Ecology and Diversity Lab",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "11:680:494": {
+      "title": "Applied Microbiology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:709:400": {
+      "title": "Advanced Nutrition I: Regulation of Macronutrient Metabolism",
+      "cr": 3,
+      "elective": true
+    },
+    "11:709:401": {
+      "title": "Advanced Nutrition II: Energy and Micronutrient Metabolism",
+      "cr": 3,
+      "elective": true
+    },
+    "11:776:302": {
+      "title": "General Plant Pathology",
+      "cr": 3,
+      "elective": true
+    },
+    "11:776:311": {
+      "title": "General Plant Pathology Lab",
+      "cr": 1,
+      "elective": true,
+      "lab": true
+    },
+    "11:776:382": {
+      "title": "Plant Physiology",
+      "cr": 4,
+      "elective": true,
+      "lab": true
+    },
+    "11:776:405": {
+      "title": "Plant Biosecurity",
+      "cr": 3,
+      "elective": true,
+      "offered": "even years only"
+    },
+    "11:776:452": {
+      "title": "Plant Tissue Culture",
+      "cr": 3,
+      "elective": true,
+      "lab": true
+    },
+    "01:119:201": {
+      "title": "Independent Study in Biology",
+      "cr_range": [
+        1,
+        3
+      ],
+      "elective": true,
+      "out_of_classroom": true,
+      "lab": false,
+      "min_overall_gpa": 2.8
+    },
+    "01:119:202": {
+      "title": "Independent Study in Biology",
+      "cr_range": [
+        1,
+        3
+      ],
+      "elective": true,
+      "out_of_classroom": true,
+      "lab": false,
+      "min_overall_gpa": 2.8
+    },
+    "01:119:205": {
+      "title": "Internship in Life Sciences",
+      "cr": 3,
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "internship_type": true,
+      "majors_only": true
+    },
+    "01:119:206": {
+      "title": "Career & Professional Development for Life Sciences Majors",
+      "cr": 1.5,
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "majors_only": true,
+      "verify": true,
+      "_verify_note": "sheet marks EXP/LAB; confirm it really can satisfy a lab"
+    },
+    "01:119:307": {
+      "title": "Research in Biology",
+      "cr_range": [
+        1,
+        4
+      ],
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "min_overall_gpa": 2.8
+    },
+    "01:119:308": {
+      "title": "Research in Biology",
+      "cr_range": [
+        1,
+        4
+      ],
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "min_overall_gpa": 2.8
+    },
+    "01:119:406": {
+      "title": "Research in Biology",
+      "cr_range": [
+        1,
+        4
+      ],
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "min_overall_gpa": 2.8
+    },
+    "01:119:407": {
+      "title": "Research in Biology",
+      "cr_range": [
+        1,
+        4
+      ],
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "min_overall_gpa": 2.8
+    },
+    "01:119:408": {
+      "title": "Honors in Biology",
+      "cr_range": [
+        3,
+        6
+      ],
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "majors_only": true
+    },
+    "01:119:409": {
+      "title": "Honors in Biology",
+      "cr_range": [
+        3,
+        6
+      ],
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "majors_only": true
+    },
+    "16:137:653": {
+      "title": "Master of Business and Science (MBS) externship",
+      "cr": 3,
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "internship_type": true,
+      "verify": true
+    },
+    "16:137:654": {
+      "title": "Master of Business and Science (MBS) externship",
+      "cr": 3,
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "internship_type": true,
+      "verify": true
+    },
+    "16:137:655": {
+      "title": "Master of Business and Science (MBS) externship",
+      "cr": 3,
+      "elective": true,
+      "out_of_classroom": true,
+      "experiential_lab": true,
+      "internship_type": true,
+      "verify": true
+    }
+  },
+  "open_questions": [
+    "What do the * markers on the elective sheet mean? (Possibly: does not require General Biology, or has extra prereqs.)",
+    "Prerequisites for almost every elective are not on either source; pull them from the course descriptions page or the catalog.",
+    "Catalog-year policy: which students are still on the 01:119:101/102 rules, and did anything else change between catalogs?",
+    "R3 Orgo II substitution: which courses does the advising office usually approve?",
+    "SEBS-side equivalents of the chemistry/physics/math core (11:xxx numbers) that should count the same.",
+    "Typical offering terms (fall/spring/summer) for core and popular electives; needed for an accurate semester planner.",
+    "Does 01:160:309 Organic Chem Lab (2.5 cr) satisfy the R3 orgo lab requirement?"
+  ],
+  "equivalents": {
+    "_about": "Old or alternate numbers treated as the same course everywhere (requirements and prereqs).",
+    "01:119:101": "01:119:115",
+    "01:119:102": "01:119:116"
+  },
+  "default_elective_prereqs": {
+    "options": [
+      [
+        "01:119:115",
+        "01:119:116"
+      ]
+    ],
+    "note": "Electives generally need a year of General Biology; used when a course has no prereqs listed (shown as 'assumed')."
+  },
+  "life_science_subjects": [
+    "01:119",
+    "01:146",
+    "01:447",
+    "01:694",
+    "11:115",
+    "11:216",
+    "11:680",
+    "11:067",
+    "11:126"
+  ]
+}

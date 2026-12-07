@@ -1,0 +1,9 @@
+# Never commit student records, even redacted ones
+fixtures/
+*.txt
+*.pdf
+*.csv
+*.xlsx
+
+node_modules/
+.DS_Store

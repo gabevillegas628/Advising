@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Transcript Inspector (local only)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 1100px; margin: 24px auto; padding: 0 16px; color: #222; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .note { background: #eef6ee; border: 1px solid #b6d7b6; padding: 10px 14px; border-radius: 6px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+  #drop { border: 2px dashed #999; border-radius: 8px; padding: 28px; text-align: center; color: #555; cursor: pointer; }
+  #drop.over { background: #f3f3f3; }
+  label { font-weight: 600; }
+  input[type=text] { width: 420px; padding: 6px; }
+  textarea { width: 100%; height: 520px; font: 12px/1.4 Consolas, monospace; white-space: pre; }
+  button { padding: 8px 14px; font-size: 14px; cursor: pointer; }
+  #status { color: #555; }
+  .warn { color: #a33; }
+</style>
+</head>
+<body>
+<h1>Transcript Inspector</h1>
+<p class="note"><b>Everything runs on this computer.</b> The PDF is read by pdf.js inside this browser tab. Nothing is uploaded; the page only downloads the pdf.js library itself. Close the tab and it's gone.</p>
+
+<div class="row">
+  <label for="names">Words to redact:</label>
+  <input type="text" id="names" placeholder="Optional: any extra words to hide (the name is found automatically)">
+</div>
+<p style="margin-top:-8px;color:#555">9-digit numbers (RUIDs), emails, phone numbers and dates of birth are masked automatically. The student's name is taken from the "RECORD OF" line and hidden everywhere it appears.</p>
+
+<div id="drop">Drop a transcript PDF here, or click to choose one<input type="file" id="file" accept="application/pdf" hidden></div>
+
+<p id="status"></p>
+
+<div class="row">
+  <button id="save" disabled>Download .txt</button>
+  <span>Review the text below first and delete anything else identifying. You can edit it directly.</span>
+</div>
+<textarea id="out" spellcheck="false" placeholder="Output appears here"></textarea>
+
+<script>
+const statusEl = document.getElementById('status');
+const out = document.getElementById('out');
+const saveBtn = document.getElementById('save');
+const drop = document.getElementById('drop');
+const fileInput = document.getElementById('file');
+
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+} else {
+  statusEl.innerHTML = '<span class="warn">Could not load pdf.js. Check your internet connection and reload.</span>';
+}
+
+drop.onclick = () => fileInput.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) run(e.dataTransfer.files[0]); };
+fileInput.onchange = () => { if (fileInput.files[0]) run(fileInput.files[0]); };
+
+function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+function redact(text) {
+  // Find the name automatically from the "RECORD OF:" line and add each word to the list
+  const auto = [];
+  const rec = text.match(/^RECORD OF:\s*(.+)$/m);
+  if (rec) auto.push(...rec[1].split(/\s+/));
+  const typed = document.getElementById('names').value.split(/[,\s]+/);
+  const words = [...new Set([...auto, ...typed].map(s => s.trim()).filter(s => s.length > 1 && !/^\[.*\]$/.test(s)))];
+  text = text.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[EMAIL]');
+  // Names / words typed by the user (case-insensitive, whole words)
+  // Always blank out whatever follows "RECORD OF:" (the student's name), in both parts
+  text = text.replace(/^(RECORD OF:).*$/gm, '$1 [NAME]');
+  text = text.replace(/^(\[y=\d+\] x=\d+ "RECORD).*$/gm, '$1 OF: [NAME]"');
+  // Each word of the typed name is redacted on its own, since the PDF often splits names into separate pieces
+  words.forEach(w => {
+    text = text.replace(new RegExp('\\b' + escapeRe(w) + '\\b', 'gi'), '[NAME]');
+  });
+  text = text.replace(/\b\d{3}[-\s]?\d{3}[-\s]?\d{3}\b/g, m => /^\d{2}:\d{3}:\d{3}$/.test(m) ? m : '[ID]');
+  text = text.replace(/\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b/g, '[PHONE]');
+  text = text.replace(/\b\d{1,2}[\/-]\d{1,2}[\/-](19|20)\d{2}\b/g, '[DATE]');
+  return text;
+}
+
+async function run(file) {
+  out.value = '';
+  saveBtn.disabled = true;
+  statusEl.textContent = 'Reading ' + file.name + ' …';
+  try {
+    const data = new Uint8Array(await file.arrayBuffer());
+    const pdf = await pdfjsLib.getDocument({ data }).promise;
+    const plain = [], detailed = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const items = tc.items.filter(it => it.str && it.str.trim()).map(it => ({
+        s: it.str, x: it.transform[4], y: it.transform[5], w: it.width
+      }));
+      // Group into lines by y position (PDF y counts up from the bottom)
+      items.sort((a, b) => b.y - a.y || a.x - b.x);
+      const lines = [];
+      for (const it of items) {
+        const line = lines.find(l => Math.abs(l.y - it.y) < 3);
+        if (line) line.items.push(it); else lines.push({ y: it.y, items: [it] });
+      }
+      lines.sort((a, b) => b.y - a.y);
+      plain.push('=== Page ' + p + ' ===');
+      detailed.push('=== Page ' + p + ' ===');
+      for (const l of lines) {
+        l.items.sort((a, b) => a.x - b.x);
+        let txt = '', end = null;
+        for (const it of l.items) {
+          if (end !== null) txt += (it.x - end > 12) ? '  |  ' : ' ';
+          txt += it.s.trim();
+          end = it.x + it.w;
+        }
+        plain.push(txt);
+        detailed.push('[y=' + l.y.toFixed(0) + '] ' + l.items.map(it => 'x=' + it.x.toFixed(0) + ' "' + it.s.trim() + '"').join('  '));
+      }
+      plain.push(''); detailed.push('');
+    }
+    const result =
+      '##### TRANSCRIPT SAMPLE: ' + pdf.numPages + ' page(s) #####\n\n' +
+      '----- PART 1: lines as they appear ("|" = a wide gap between columns) -----\n\n' +
+      plain.join('\n') +
+      '\n----- PART 2: same text with positions (x = from left edge, y = from bottom) -----\n\n' +
+      detailed.join('\n');
+    out.value = redact(result);
+    saveBtn.disabled = false;
+    statusEl.textContent = 'Done: ' + pdf.numPages + ' page(s). Check the redactions before downloading.';
+    if (!out.value.replace(/=+ Page \d+ =+|-+.*-+|#+.*#+|\s/g, '')) {
+      statusEl.innerHTML = '<span class="warn">No text found. This PDF may be a scanned image rather than real text.</span>';
+    }
+  } catch (err) {
+    statusEl.innerHTML = '<span class="warn">Could not read this PDF: ' + (err && err.message ? err.message : err) +
+      (err && err.name === 'PasswordException' ? ' (it needs a password to open)' : '') + '</span>';
+  }
+}
+
+saveBtn.onclick = () => {
+  const blob = new Blob([out.value], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'transcript-sample.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+</script>
+</body>
+</html>
