@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This page edits program rules only and never handles student data.
+     It may talk to the GitHub API, and only to it, to save the rules. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Rules editor · Biology Major Audit</title>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="editor.css">
+<script src="rules-model.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Rules editor</h1>
+    <p class="sub" id="rulesInfo">Loading…</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" class="tab active" data-tab="courses">Courses</button>
+    <button type="button" role="tab" class="tab" data-tab="interests">Interests</button>
+    <button type="button" role="tab" class="tab" data-tab="requirements">Requirements</button>
+    <button type="button" role="tab" class="tab" data-tab="save">Save <span id="changeCount" class="count" hidden></span></button>
+  </nav>
+  <div class="privacy"><a href="index.html">← Back to the audit</a><br>Program rules only: no student data on this page.</div>
+</header>
+<div id="draftBanner" class="banner" hidden></div>
+<main id="editorMain" class="editor-main"></main>
+<datalist id="courseCodes"></datalist>
+<script src="editor.js"></script>
+</body>
+</html>

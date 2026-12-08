@@ -1,0 +1,18 @@
+name: Tests
+
+# Runs every test (rules, parser, engine, interests) on each push, including saves from the
+# rules editor. A red X on the commit means a change broke something; the audit page keeps
+# working, but fix or revert the change before relying on it.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --test

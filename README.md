@@ -10,6 +10,17 @@ The first tile, **Transcript read**, compares the GPA the tool computes with the
 
 The page's security policy blocks every request to another site, so transcript data can't leave the browser. Only the page's own files and the pdf.js library load.
 
+### Editing the rules
+
+**Edit the rules →** on the audit page opens `editor.html`. It edits program rules and interests only and never sees student data:
+
+- **Courses:** prerequisites and corequisites (as routes: each route is a set of courses that are all required; more routes mean alternatives), flags, notes, and interest tags. "Needs attention" lists electives with no prerequisites entered and courses marked for checking.
+- **Interests:** key and related electives, core-course choices, courses outside the major, notes, sources.
+- **Requirements:** elective credit rules, distribution groups, grade rules, core requirements, overlapping courses, and a raw JSON view for anything else.
+- **Save:** checks everything (errors block saving), lists the changes in plain words, then commits to GitHub with a fine-grained token (Contents: read and write on this repository only; kept in the tab's memory, never stored) or downloads the files.
+
+Unsaved edits are kept as a draft in the browser and offered back when the editor reopens. Every push runs the tests on GitHub (`.github/workflows/tests.yml`); a red ✗ on a commit means a rules change broke something.
+
 Opening `index.html` by double-clicking won't load the rules (browsers block that); use the website, or run `npx serve` in this folder and open the address it prints.
 
 ### Publishing with GitHub Pages
@@ -18,6 +29,7 @@ Repository **Settings → Pages → Build and deployment**: Source *Deploy from 
 
 ## Files
 
+- `editor.html`, `editor.js`, `editor.css`: the rules editor. `rules-model.js` holds its checks and change list (tested in `test/rules-model.test.js`).
 - `index.html`, `app.js`, `app.css`: the audit page. `map.js` draws the prereq map; `pdf-text.js` reads the PDF; `demo-student.js` is the made-up example.
 
 - `interests.json`: 20 career goals and subject interests, each with suggested electives, core-course choices and courses outside the major. A draft for advisor review; readable version in `docs/interests.md`. Rebuilt by `tools/build_interests.py`.

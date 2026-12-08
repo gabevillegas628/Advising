@@ -144,3 +144,4 @@ button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); backgr
 .pmap .node.sel rect { stroke: var(--accent); stroke-width: 3; }
 .pmap .node:focus { outline: none; }
 .pmap .node:focus rect { stroke: var(--accent); }
+.privacy a { color: var(--accent); }
