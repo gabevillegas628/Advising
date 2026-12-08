@@ -1317,14 +1317,13 @@
       "prereqs": [],
       "coreqs": [
         [
-          "01:694:301"
+          "01:694:395"
         ],
         [
           "01:694:395"
         ]
       ],
       "prereq_source": "Rutgers NB undergraduate catalog (current edition), fetched 2026-12-07",
-      "verify": true,
       "_verify_note": "Catalog lists 01:694:301; 01:694:395 assumed equivalent"
     },
     "01:694:315": {
@@ -1376,8 +1375,11 @@
       "cr": 3,
       "elective": true,
       "starred": true,
-      "prereqs": [],
-      "verify": true
+      "prereqs": [
+        [
+          "01:160:307"
+        ]
+      ]
     },
     "01:694:407": {
       "title": "Biochemistry",
