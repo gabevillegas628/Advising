@@ -223,10 +223,12 @@ function minGradeFor(rules, course, prereq) {
   const c = rules.courses[course] || {};
   return (c.prereq_min_grades || {})[prereq] || c.prereq_min_grade || (rules.grade_policy || {}).prereq_min_grade_default || 'C';
 }
+// A passing grade with no grade points (e.g. T for transfer credit, which Rutgers
+// only grants for C or better) meets any minimum.
 function meetsGrade(rules, grade, need) {
   const gp = rules.grade_policy.grade_points;
-  if (!need || !(need in gp)) return true;
-  return grade in gp && gp[grade] >= gp[need];
+  if (!need || !(need in gp) || !(grade in gp)) return true;
+  return gp[grade] >= gp[need];
 }
 // 'ok' (done with a good enough grade), 'tentative' (in progress: counts if they earn the grade),
 // 'low' (done, grade too low), or null (not taken)

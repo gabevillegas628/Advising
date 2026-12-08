@@ -240,3 +240,11 @@ test('a single prerequisite can need a higher grade', () => {
   assert.equal(pm.ok, false);
   assert.deepEqual(describeMissing(pm), ['01:447:390 (B or better; has C+)']);
 });
+
+test('a passing grade with no grade points (transfer credit) meets the minimum', () => {
+  const { buildRecord, prereqsMet } = require('../engine');
+  const r = JSON.parse(JSON.stringify(rules));
+  r.grade_policy.passing_grades.push('T');
+  const rec = buildRecord(r, [{ term: 'Fall', year: 2025, courses: [{ code: '01:119:115', title: 'Gen Bio I', credits: 4, grade: 'T' }] }]);
+  assert.equal(prereqsMet(r, rec, '01:119:116').ok, true);
+});
