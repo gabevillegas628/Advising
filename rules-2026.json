@@ -36,7 +36,7 @@
   "grade_policy": {
     "max_D_grades_in_major": 2,
     "biosci_gpa": {
-      "min": 2.0,
+      "min": 2,
       "includes": [
         "01:119:115",
         "01:119:116",
@@ -485,7 +485,9 @@
   "courses": {
     "01:119:115": {
       "title": "General Biology I",
-      "cr": 4
+      "cr": 4,
+      "prereqs": [],
+      "prereq_note": "College Writing or placement into 355:101/104; Math 640:026 or placement into CMA/PCA/CLG/CLS"
     },
     "01:119:116": {
       "title": "General Biology II",
@@ -494,14 +496,21 @@
         [
           "01:119:115"
         ]
-      ],
-      "verify": true
+      ]
     },
     "01:119:117": {
       "title": "Biological Research Lab",
       "cr": 2,
-      "prereqs": [],
-      "verify": true
+      "prereqs": [
+        [
+          "01:119:115"
+        ]
+      ],
+      "coreqs": [
+        [
+          "01:119:116"
+        ]
+      ]
     },
     "01:119:101": {
       "title": "General Biology I (older catalogs)",
@@ -523,15 +532,26 @@
       "prereqs": [
         [
           "01:160:161"
+        ],
+        [
+          "01:160:159"
+        ],
+        [
+          "01:160:163"
+        ],
+        [
+          "01:160:165"
         ]
-      ],
-      "verify": true
+      ]
     },
     "01:160:171": {
       "title": "Intro to Experimentation",
       "cr": 1,
-      "coreqs": [],
-      "verify": true
+      "prereqs": [
+        [
+          "01:160:161"
+        ]
+      ]
     },
     "01:160:307": {
       "title": "Organic Chemistry I",
@@ -539,9 +559,11 @@
       "prereqs": [
         [
           "01:160:162"
+        ],
+        [
+          "01:160:164"
         ]
-      ],
-      "verify": true
+      ]
     },
     "01:160:308": {
       "title": "Organic Chemistry II",
@@ -549,9 +571,11 @@
       "prereqs": [
         [
           "01:160:307"
+        ],
+        [
+          "01:160:315"
         ]
-      ],
-      "verify": true
+      ]
     },
     "01:160:311": {
       "title": "Organic Chemistry Lab",
@@ -780,7 +804,16 @@
       "title": "Introduction to Light Microscopy Lab",
       "cr": 1,
       "elective": true,
-      "lab": true
+      "lab": true,
+      "offered": "Spring only",
+      "prereqs": [
+        [
+          "01:146:270"
+        ],
+        [
+          "01:146:295"
+        ]
+      ]
     },
     "01:146:356": {
       "title": "Systems Physiology",
@@ -858,7 +891,15 @@
     "01:146:465": {
       "title": "Neurobiology of Pain and Addiction",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "prereqs": [
+        [
+          "01:146:245"
+        ],
+        [
+          "01:146:295"
+        ]
+      ]
     },
     "01:146:471": {
       "title": "Advanced Cell Biology Lab",
@@ -893,7 +934,13 @@
     "01:146:473": {
       "title": "Genetic Regulation in Cell Biology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "offered": "Fall only",
+      "prereqs": [
+        [
+          "01:146:270"
+        ]
+      ]
     },
     "01:146:474": {
       "title": "Immunology",
@@ -930,7 +977,16 @@
     "01:146:476": {
       "title": "Honors Immunology",
       "cr": 3,
-      "elective": true
+      "elective": true,
+      "offered": "Spring",
+      "prereqs": [
+        [
+          "01:447:380"
+        ],
+        [
+          "01:447:384"
+        ]
+      ]
     },
     "01:146:481": {
       "title": "Protein Dynamics in Cell Biology",
@@ -2431,7 +2487,8 @@
       "elective": true,
       "out_of_classroom": true,
       "lab": false,
-      "min_overall_gpa": 2.8
+      "min_overall_gpa": 2.8,
+      "prereqs": []
     },
     "01:119:202": {
       "title": "Independent Study in Biology",
@@ -2442,7 +2499,8 @@
       "elective": true,
       "out_of_classroom": true,
       "lab": false,
-      "min_overall_gpa": 2.8
+      "min_overall_gpa": 2.8,
+      "prereqs": []
     },
     "01:119:205": {
       "title": "Internship in Life Sciences",
@@ -2451,17 +2509,17 @@
       "out_of_classroom": true,
       "experiential_lab": true,
       "internship_type": true,
-      "majors_only": true
+      "majors_only": true,
+      "prereqs": []
     },
     "01:119:206": {
       "title": "Career & Professional Development for Life Sciences Majors",
       "cr": 1.5,
       "elective": true,
       "out_of_classroom": true,
-      "experiential_lab": true,
       "majors_only": true,
-      "verify": true,
-      "_verify_note": "sheet marks EXP/LAB; confirm it really can satisfy a lab"
+      "_verify_note": "sheet marks EXP/LAB; confirm it really can satisfy a lab",
+      "prereqs": []
     },
     "01:119:307": {
       "title": "Research in Biology",
@@ -2472,7 +2530,8 @@
       "elective": true,
       "out_of_classroom": true,
       "experiential_lab": true,
-      "min_overall_gpa": 2.8
+      "min_overall_gpa": 2.8,
+      "prereqs": []
     },
     "01:119:308": {
       "title": "Research in Biology",
@@ -2483,7 +2542,8 @@
       "elective": true,
       "out_of_classroom": true,
       "experiential_lab": true,
-      "min_overall_gpa": 2.8
+      "min_overall_gpa": 2.8,
+      "prereqs": []
     },
     "01:119:406": {
       "title": "Research in Biology",
@@ -2494,7 +2554,8 @@
       "elective": true,
       "out_of_classroom": true,
       "experiential_lab": true,
-      "min_overall_gpa": 2.8
+      "min_overall_gpa": 2.8,
+      "prereqs": []
     },
     "01:119:407": {
       "title": "Research in Biology",
@@ -2505,7 +2566,8 @@
       "elective": true,
       "out_of_classroom": true,
       "experiential_lab": true,
-      "min_overall_gpa": 2.8
+      "min_overall_gpa": 2.8,
+      "prereqs": []
     },
     "01:119:408": {
       "title": "Honors in Biology",
@@ -2516,7 +2578,8 @@
       "elective": true,
       "out_of_classroom": true,
       "experiential_lab": true,
-      "majors_only": true
+      "majors_only": true,
+      "prereqs": []
     },
     "01:119:409": {
       "title": "Honors in Biology",
@@ -2527,7 +2590,8 @@
       "elective": true,
       "out_of_classroom": true,
       "experiential_lab": true,
-      "majors_only": true
+      "majors_only": true,
+      "prereqs": []
     },
     "16:137:653": {
       "title": "Master of Business and Science (MBS) externship",
