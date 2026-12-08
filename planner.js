@@ -83,9 +83,18 @@
       if (x.elective && rules.default_elective_prereqs) return rules.default_elective_prereqs.options;
       return [];
     };
-    // How many new courses a route would add (courses outside the rules are a last resort)
-    const cost = route => route.reduce((s, c) => s + (taken(c) || need.has(c) ? 0 : known(c) ? 1 : 100), 0);
-    const cheapest = routes => routes.map((r, i) => ({ r, i, k: cost(r) })).sort((a, b) => a.k - b.k || a.i - b.i)[0].r;
+    // A prerequisite counts if it's done with a good enough grade, or in progress
+    const sat = (p, forCode) => ['ok', 'tentative'].includes(E.prereqState(rules, rec, forCode, p));
+    // How many new courses (or retakes) a route would add; courses outside the rules are a last resort
+    const cost = (route, forCode) => route.reduce((s, c) => s + ((forCode ? sat(c, forCode) : taken(c)) || need.has(c) ? 0 : known(c) ? 1 : 100), 0);
+    const cheapest = (routes, forCode) => routes.map((r, i) => ({ r, i, k: cost(r, forCode) })).sort((a, b) => a.k - b.k || a.i - b.i)[0].r;
+
+    // Passed with too low a grade for something that needs it: plan a retake
+    function addRetake(p, forCode) {
+      const why = `Retake: ${E.minGradeFor(rules, forCode, p)} or better needed for ${forCode}`;
+      if (need.has(p)) { const n = need.get(p); if (!n.reasons.includes(why)) n.reasons.push(why); return; }
+      need.set(p, { code: p, reasons: [why], kind: 'retake', route: [], coreq: [], outside: !known(p), retake: true });
+    }
 
     function add(code, reason, kind, visiting = new Set()) {
       if (taken(code)) return;
@@ -101,9 +110,12 @@
       need.set(code, entry);
       const routes = optionsOf(code);
       if (routes.length) {
-        const done = routes.find(r => r.every(taken));
-        entry.route = done || cheapest(routes);
-        if (!done) for (const p of entry.route) add(p, `Needed for ${code}`, 'prereq', visiting);
+        const done = routes.find(r => r.every(p => sat(p, code)));
+        entry.route = done || cheapest(routes, code);
+        if (!done) for (const p of entry.route) {
+          if (sat(p, code)) continue;
+          if (taken(p)) addRetake(p, code); else add(p, `Needed for ${code}`, 'prereq', visiting);
+        }
       }
       const co = (C[code] || {}).coreqs;
       if (co && co.length && !co.some(r => r.every(taken))) {
@@ -111,7 +123,7 @@
         for (const p of entry.coreq) add(p, `Goes with ${code}`, 'prereq', visiting);
       }
     }
-    const PRIORITY = { core: 0, goal: 1, fill: 2, prereq: 3 };
+    const PRIORITY = { retake: 0, core: 1, goal: 2, fill: 3, prereq: 4 };
 
     // 1. Core requirements still missing (cheapest route for each)
     const notes = [];
@@ -152,7 +164,7 @@
           const info = { code, level: E.level(code), lab: !!c.lab, cr: credits(code) };
           const fills = unmet.filter(ch => E.fillsCheck(rules, ch.name, info));
           if (!fills.length) continue;
-          const extra = cost(cheapest(optionsOf(code).length ? optionsOf(code) : [[]]));
+          const extra = optionsOf(code).length ? cost(cheapest(optionsOf(code), code), code) : 0;
           const score = fills.length * 10 + interestScore(code) * 3 - extra * 4
             - (c.prereqs === undefined ? 1 : 0) - (c.out_of_classroom ? 6 : 0)
             - (/senior|permission|honors|majors/i.test(c.prereq_note || '') ? 3 : 0);
@@ -178,7 +190,7 @@
     };
     const depth = new Map();
     const d = (code, seen = new Set()) => {
-      if (taken(code) || !need.has(code)) return 0;
+      if (!need.has(code)) return 0;
       if (depth.has(code)) return depth.get(code);
       if (seen.has(code)) return 1; seen.add(code);
       const e = need.get(code);
@@ -188,7 +200,7 @@
     const sem = new Map(), load = [];
     const rides = code => { const e = need.get(code); return e.coreq.length > 0 && credits(code) <= 2; };   // a lab with its lecture
     const place = (code, seen = new Set()) => {
-      if (taken(code) || !need.has(code)) return 0;
+      if (!need.has(code)) return 0;
       if (sem.has(code)) return sem.get(code);
       if (seen.has(code)) return 1; seen.add(code);
       const e = need.get(code);
@@ -217,7 +229,7 @@
         courses: [...need.values()].filter(e => sem.get(e.code) === i)
           .sort((a, b) => PRIORITY[a.kind] - PRIORITY[b.kind] || a.code.localeCompare(b.code))
           .map(e => ({ code: e.code, title: (C[e.code] || {}).title || null, cr: known(e.code) ? credits(e.code) : null,
-            kind: e.kind, reasons: e.reasons, route: e.route, coreq: e.coreq, outside: e.outside,
+            kind: e.kind, reasons: e.reasons, route: e.route, coreq: e.coreq, outside: e.outside, retake: !!e.retake,
             offered: (C[e.code] || {}).offered || null, assumed: known(e.code) && C[e.code].elective && C[e.code].prereqs === undefined })),
       });
     }

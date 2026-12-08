@@ -239,7 +239,7 @@
     if (!RULES.courses[code]) return { cls: 'missing', text: 'Not taken' };
     const pm = AdvisingEngine.prereqsMet(RULES, rec, code);
     if (pm.ok) return { cls: 'open', text: sem ? `Open now · planned ${sem}` : 'Open now' };
-    return { cls: sem ? 'later' : 'missing', text: `Needs ${pm.missing.join(', ')}${sem ? ` · planned ${sem}` : ''}` };
+    return { cls: sem ? 'later' : 'missing', text: `Needs ${AdvisingEngine.describeMissing(pm).join(', ')}${sem ? ` · planned ${sem}` : ''}` };
   }
 
   function renderGoals() {
@@ -280,6 +280,7 @@
   // ---------- semester plan ----------
   const SHORT_CHECK = { 'Total elective credits': 'credits', 'Credits at 300-400 level': '300-400 credits', 'Lab courses (300-400 level)': 'a lab' };
   function reasonTag(c) {
+    if (c.kind === 'retake') return h('span', { class: 'tag k-retake' }, c.reasons.find(r => r.startsWith('Retake')).replace('Retake: ', 'Retake · '));
     if (c.kind === 'core') return h('span', { class: 'tag k-core' }, c.reasons[0].replace('Core: ', 'Core · '));
     if (c.kind === 'goal') return h('span', { class: 'tag k-goal' }, c.reasons.filter(r => r.startsWith('Goal: ')).map(r => r.slice(6)).join(', '));
     if (c.kind === 'fill') {
@@ -339,7 +340,7 @@
     const blocked = coreBlocked.filter(o => !readyReqs.has(o.requirement));
     if (blocked.length) cards.push(h('div', { class: 'card' }, h('div', { class: 'card-head' }, 'Core: not yet (prereqs)'),
       h('ul', {}, byReq(blocked).map(([req, opts]) => h('li', {}, h('strong', {}, req.replace(/^\S+ /, '')), ': ',
-        opts[0].courses.map(c => c.ok ? c.code : `${c.code} (needs ${c.missing.join(', ')})`).join(' + '))))));
+        opts[0].courses.map(c => c.ok ? c.code : `${c.code} (needs ${AdvisingEngine.describeMissing(c).join(', ')})`).join(' + '))))));
 
     if (N.unmetElectiveChecks.length) {
       // With goals picked, courses that match them come first
@@ -364,6 +365,7 @@
       c.takeWith && c.takeWith.length ? h('span', { class: 'tag with' }, 'take with ' + c.takeWith.join(' + ')) : null,
       c.assumed ? h('span', { class: 'tag assumed', title: 'Prerequisites not in the rules yet; assumed to be a year of General Biology' }, 'prereqs assumed') : null,
       c.note ? h('div', { class: 'muted small' }, c.note) : null,
+      c.tentative && c.tentative.length ? h('div', { class: 'muted small' }, 'Counts if they earn ' + c.tentative.map(t => `${t.need} or better in ${t.code}`).join(' and ')) : null,
       CURRENT ? interestMatches(c.code).map(m => h('span', { class: 'tag k-goal' }, (m.key ? '★ ' : '') + m.name)) : null);
   }
 

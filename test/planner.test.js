@@ -91,3 +91,11 @@ test('catalog path (no student): steps instead of terms, Gen Bio first', () => {
   assert.equal(p.semesters[0].label, 'Step 1');
   assert.ok(p.semesters[0].courses.some(x => x.code === '01:119:115'));
 });
+
+test('a D in a prerequisite gets a retake planned before the course that needs it', () => {
+  const t = [term('Fall 2026', c('01:119:115', 'D'), c('01:160:161', 'B'), c('01:160:171', 'B'), c('01:640:135', 'B'))];
+  const p = plan(rules, t);
+  const retake = p.semesters.flatMap(s => s.courses).find(x => x.code === '01:119:115');
+  assert.ok(retake && retake.retake, 'retake planned');
+  assert.ok(p.semesterOf['01:119:115'] < p.semesterOf['01:119:116'], 'retake comes before Gen Bio II');
+});

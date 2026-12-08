@@ -204,3 +204,39 @@ test('every course in interests.json is an approved elective in the rules', () =
   }
   assert.deepEqual(bad, []);
 });
+
+// ---------- Prerequisite grades (default C or better) ----------
+const { prereqsMet, buildRecord, describeMissing } = require('../engine');
+const recOf = (...courses) => buildRecord(rules, [term('Fall 2025', ...courses)]);
+
+test('a D in Gen Bio I does not open Gen Bio II (C or better by default)', () => {
+  const pm = prereqsMet(rules, recOf(c('01:119:115', 'D')), '01:119:116');
+  assert.equal(pm.ok, false);
+  assert.deepEqual(pm.missing, ['01:119:115']);
+  assert.deepEqual(describeMissing(pm), ['01:119:115 (C or better; has D)']);
+});
+
+test('a C in Gen Bio I opens Gen Bio II', () => {
+  assert.equal(prereqsMet(rules, recOf(c('01:119:115', 'C')), '01:119:116').ok, true);
+});
+
+test('in progress counts, with a note that they need a C or better', () => {
+  const pm = prereqsMet(rules, recOf(c('01:119:115', null)), '01:119:116');
+  assert.equal(pm.ok, true);
+  assert.deepEqual(pm.tentative, [{ code: '01:119:115', need: 'C' }]);
+});
+
+test('a course can accept any passing grade (minimum D)', () => {
+  const r = JSON.parse(JSON.stringify(rules));
+  r.courses['01:119:116'].prereq_min_grade = 'D';
+  assert.equal(prereqsMet(r, buildRecord(r, [term('Fall 2025', c('01:119:115', 'D'))]), '01:119:116').ok, true);
+});
+
+test('a single prerequisite can need a higher grade', () => {
+  const r = JSON.parse(JSON.stringify(rules));
+  r.courses['11:680:475'].prereq_min_grades = { '01:447:390': 'B' };
+  const rec = buildRecord(r, [term('Fall 2025', c('01:447:390', 'C+'))]);
+  const pm = prereqsMet(r, rec, '11:680:475');
+  assert.equal(pm.ok, false);
+  assert.deepEqual(describeMissing(pm), ['01:447:390 (B or better; has C+)']);
+});

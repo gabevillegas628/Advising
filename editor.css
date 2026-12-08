@@ -88,3 +88,7 @@
 .err-box { background: var(--missing-bg); color: var(--missing); padding: 10px 12px; border-radius: 8px; }
 details.gh summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
 .small { font-size: 12.5px; }
+.grade-fields { margin-top: 12px; }
+.ex-row { display: flex; gap: 8px; align-items: center; margin: 4px 0; font-size: 13.5px; }
+.ex-row select { padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.ex-row button { border: 0; background: none; color: var(--muted); font-size: 16px; padding: 0 4px; }

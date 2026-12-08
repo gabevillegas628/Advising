@@ -103,7 +103,9 @@
       if (!n) return Infinity;
       if (visiting.has(code)) return Infinity;
       visiting.add(code);
-      let v = n.options.length ? Math.min(...n.options.map(o => 1 + Math.max(0, ...o.map(s)))) : 1;
+      // A prerequisite passed with too low a grade needs a retake first (one semester)
+      const pv = p => ['ok', 'tentative'].includes(AdvisingEngine.prereqState(rules, rec, code, p)) ? 0 : taken(p) ? 1 : s(p);
+      let v = n.options.length ? Math.min(...n.options.map(o => 1 + Math.max(0, ...o.map(pv)))) : 1;
       if (n.coreqs && n.coreqs.length) v = Math.max(v, Math.min(...n.coreqs.map(o => Math.max(0, ...o.map(s)))));
       visiting.delete(code); steps.set(code, v);
       return v;
@@ -388,9 +390,14 @@
     ].filter(Boolean));
   }
 
-  function describeOptions(opts, info) {
+  function describeOptions(opts, info, forCode) {
     const name = c => { const t = (state.rules.courses[c] || {}).title; return t ? `${c} ${t}` : c; };
-    const mark = c => { const st = info && info.status.get(c); return st === 'done' ? ' ✓' : st === 'in_progress' ? ' (in progress)' : ''; };
+    const mark = c => {
+      if (!info) return '';
+      const st = forCode ? AdvisingEngine.prereqState(state.rules, state.audit.record, forCode, c) : null;
+      if (st === 'low') return ` (has ${state.audit.record[c].grade}; needs ${AdvisingEngine.minGradeFor(state.rules, forCode, c)} or better)`;
+      const s2 = info.status.get(c); return s2 === 'done' ? ' ✓' : s2 === 'in_progress' ? ' (in progress)' : '';
+    };
     const item = c => h('li', {}, name(c) + mark(c));
     const common = opts.length ? opts[0].filter(c => opts.every(o => o.includes(c))) : [];
     const rest = opts.map(o => o.filter(c => !common.includes(c))).filter(o => o.length);
@@ -401,6 +408,13 @@
       out.push(h('ul', {}, rest.map(o => h('li', {}, o.map(c => name(c) + mark(c)).join(' + ')))));
     }
     return out;
+  }
+
+  // "C or better in each prerequisite (B or better in 01:447:390)"
+  function gradeLine(code) {
+    const c = state.rules.courses[code] || {}, g = AdvisingEngine.minGradeFor(state.rules, code, '__any__');
+    const ex = Object.entries(c.prereq_min_grades || {}).map(([p, v]) => `${v === 'D' ? 'any passing grade' : v + ' or better'} in ${p}`);
+    return `${g === 'D' ? 'Any passing grade' : g + ' or better'} in each prerequisite${ex.length ? ` (${ex.join('; ')})` : ''}.`;
   }
 
   function renderPanel(info, p, planned) {
@@ -431,7 +445,8 @@
       h('div', { class: 'muted small' }, [n.cr != null ? `${n.cr} credits` : null, n.lab ? 'Lab' : null, n.group, n.offered].filter(Boolean).join(' · ')),
       badge, planLine, pathBtn,
       h('h5', {}, 'Needs'),
-      n.options.length ? describeOptions(n.options, info) : h('p', {}, 'No course prerequisites'),
+      n.options.length ? describeOptions(n.options, info, n.code) : h('p', {}, 'No course prerequisites'),
+      n.options.length ? h('p', { class: 'muted small' }, gradeLine(n.code)) : null,
       n.assumed ? h('p', { class: 'flag' }, 'Assumed: not in the catalog data yet') : null,
       n.coreqs && n.coreqs.length ? [h('h5', {}, 'Take before or with'), describeOptions(n.coreqs, info)] : null,
       n.prereq_note ? h('p', { class: 'muted' }, n.prereq_note) : null,

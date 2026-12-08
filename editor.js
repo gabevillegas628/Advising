@@ -34,6 +34,9 @@
     return el;
   }
   const titleOf = code => (S.rules.courses[code] || {}).title || '';
+  const GRADES = ['A', 'B+', 'B', 'C+', 'C', 'D'];
+  const gradeLabel = g => g === 'D' ? 'D (any passing grade)' : `${g} or better`;
+  const defaultGrade = () => (S.rules.grade_policy || {}).prereq_min_grade_default || 'C';
 
   // ---------- loading and drafts ----------
   async function load() {
@@ -280,7 +283,9 @@
       const st = c.prereqs === undefined ? 'unknown' : c.prereqs.length ? 'some' : 'none';
       preview.replaceChildren(h('b', {}, 'Advisors will see: '),
         st === 'unknown' ? (c.elective ? 'Not in the data yet; assumed to need a year of General Biology.' : 'Not entered.')
-          : st === 'none' ? 'No course prerequisites.' : M.describeRoutes(c.prereqs.filter(r => r.length), titleOf) || '(add a course)');
+          : st === 'none' ? 'No course prerequisites.' : M.describeRoutes(c.prereqs.filter(r => r.length), titleOf) || '(add a course)',
+        st === 'some' || st === 'unknown' ? `. ${gradeLabel(c.prereq_min_grade || defaultGrade())} in each` +
+          (Object.keys(c.prereq_min_grades || {}).length ? ` (${Object.entries(c.prereq_min_grades).map(([p, g]) => `${gradeLabel(g)} in ${p}`).join('; ')})` : '') + '.' : '');
     };
     const drawPre = () => {
       const st = c.prereqs === undefined ? 'unknown' : (c.prereqs.length ? 'some' : 'none');
@@ -301,6 +306,28 @@
       drawPreview();
     };
     drawPre();
+
+    // Minimum grade in prerequisites, with exceptions for single prerequisites
+    const minSel = h('select', { 'aria-label': 'Minimum grade in prerequisites' },
+      h('option', { value: '', selected: !c.prereq_min_grade }, `Program default (${gradeLabel(defaultGrade())})`),
+      GRADES.map(g => h('option', { value: g, selected: c.prereq_min_grade === g }, gradeLabel(g))));
+    minSel.addEventListener('change', () => { if (minSel.value) c.prereq_min_grade = minSel.value; else delete c.prereq_min_grade; touched(); drawPreview(); });
+    const exBox = h('div');
+    const drawEx = () => {
+      const rows = Object.entries(c.prereq_min_grades || {}).map(([p, g]) => {
+        const sel = h('select', { 'aria-label': `Grade needed in ${p}` }, GRADES.map(x => h('option', { value: x, selected: g === x }, gradeLabel(x))));
+        sel.addEventListener('change', () => { c.prereq_min_grades[p] = sel.value; touched(); drawPreview(); });
+        return h('div', { class: 'ex-row' }, chip(p, null), h('span', {}, 'needs'), sel,
+          h('button', { type: 'button', 'aria-label': `Remove the rule for ${p}`, onclick: () => {
+            delete c.prereq_min_grades[p]; if (!Object.keys(c.prereq_min_grades).length) delete c.prereq_min_grades;
+            touched(); drawEx(); drawPreview();
+          } }, '×'));
+      });
+      exBox.replaceChildren(...rows, h('div', { class: 'route' }, codeInput('a different grade for one prerequisite…', code => {
+        c.prereq_min_grades = c.prereq_min_grades || {}; c.prereq_min_grades[code] = 'B'; touched(); drawEx(); drawPreview();
+      })));
+    };
+    drawEx();
 
     // Corequisites
     const coBox = h('div');
@@ -351,6 +378,9 @@
       h('h3', {}, 'Prerequisites'),
       h('p', { class: 'hint' }, 'Each route is a set of courses that are all required. Add more routes when there are alternatives ("this OR that").'),
       preBox,
+      h('div', { class: 'fields grade-fields' },
+        h('div', { class: 'field' }, h('label', {}, 'Minimum grade in prerequisites', minSel)),
+        h('div', { class: 'field' }, h('span', { class: 'lab' }, 'Exceptions for one prerequisite'), exBox)),
       h('h3', {}, 'Corequisites'),
       coBox,
       h('div', { class: 'fields' },
@@ -482,8 +512,11 @@
     grade.addEventListener('change', () => { R.entry_requirements.min_grade = grade.value; touched(); });
     const rep = h('select', {}, [['all_attempts', 'Every attempt counts'], ['best', 'Only the best attempt counts']].map(([v, t]) => h('option', { value: v, selected: G.repeats_in_gpa.value === v }, t)));
     rep.addEventListener('change', () => { G.repeats_in_gpa.value = rep.value; touched(); });
+    const pdef = h('select', {}, GRADES.map(g => h('option', { value: g, selected: defaultGrade() === g }, gradeLabel(g))));
+    pdef.addEventListener('change', () => { G.prereq_min_grade_default = pdef.value; touched(); });
     cards.push(h('div', { class: 'panel' }, h('h3', {}, 'Grades'),
       h('div', { class: 'fields' },
+        h('div', { class: 'field' }, h('label', {}, 'Minimum grade in prerequisites (unless a course says otherwise)', pdef)),
         numField('Most D grades in the major', G, 'max_D_grades_in_major'),
         numField('Minimum BioSci GPA', G.biosci_gpa, 'min'),
         h('div', { class: 'field' }, h('label', {}, 'Gen Bio grade needed to enter the major (or better)', grade)),

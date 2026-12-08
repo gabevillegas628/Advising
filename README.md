@@ -22,7 +22,7 @@ The **Prereq map** has three views: *Overview* ("Open now" collapses into one ro
 
 **Edit the rules →** on the audit page opens `editor.html`. It edits program rules and interests only and never sees student data:
 
-- **Courses:** prerequisites and corequisites (as routes: each route is a set of courses that are all required; more routes mean alternatives), flags, notes, and interest tags. "Needs attention" lists electives with no prerequisites entered and courses marked for checking.
+- **Courses:** a minimum grade in prerequisites (C or better unless the course or a single prerequisite says otherwise; set the program default on the Requirements tab), prerequisites and corequisites (as routes: each route is a set of courses that are all required; more routes mean alternatives), flags, notes, and interest tags. "Needs attention" lists electives with no prerequisites entered and courses marked for checking.
 - **Interests:** key and related electives, core-course choices, courses outside the major, notes, sources.
 - **Requirements:** elective credit rules, distribution groups, grade rules, core requirements, overlapping courses, and a raw JSON view for anything else.
 - **Save:** checks everything (errors block saving), lists the changes in plain words, then commits to GitHub with a fine-grained token (Contents: read and write on this repository only; kept in the tab's memory, never stored) or downloads the files.

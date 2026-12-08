@@ -179,3 +179,4 @@ button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); backgr
 .pmap .node.target rect { stroke: var(--accent); stroke-width: 3; }
 .path-btn { margin: 6px 0 4px; font-size: 13px; }
 .pill.later { color: #55555c; background: #ececf0; }
+.tag.k-retake { background: var(--missing-bg); color: var(--missing); }

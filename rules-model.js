@@ -37,6 +37,12 @@
         if ((c.prereqs || []).some(r => Array.isArray(r) && r.includes(code))) err(`${code} lists itself as a prerequisite`);
       }
       if (c.coreqs !== undefined) checkRoutes(c.coreqs, `${code} corequisites`, { mustExist: false });
+      const GP = (rules.grade_policy || {}).grade_points || {};
+      if (c.prereq_min_grade && !(c.prereq_min_grade in GP)) err(`${code}: minimum prerequisite grade "${c.prereq_min_grade}" isn't a grade`);
+      for (const [p, g] of Object.entries(c.prereq_min_grades || {})) {
+        if (!(g in GP)) err(`${code}: minimum grade "${g}" for ${p} isn't a grade`);
+        if (!(c.prereqs || []).some(r => r.includes(p))) warn(`${code}: has a grade rule for ${p}, which isn't one of its prerequisites`);
+      }
     }
     // Prerequisite loops (A needs B, B needs A)
     const state = {};
@@ -108,7 +114,7 @@
   const FIELD_NAMES = { title: 'title', cr: 'credits', cr_range: 'credit range', lab: 'lab', elective: 'approved elective',
     experiential_lab: 'counts as experiential lab', out_of_classroom: 'out of classroom', prereqs: 'prerequisites',
     coreqs: 'corequisites', prereq_note: 'note', verify: 'check flag', _verify_note: 'check note', offered: 'offered',
-    prereq_source: 'source' };
+    prereq_source: 'source', prereq_min_grade: 'minimum prerequisite grade', prereq_min_grades: 'grade for a specific prerequisite' };
 
   // Returns [{ file, what, detail }] in plain words, for the save screen and the commit message
   function diff(oldRules, newRules, oldInt, newInt) {

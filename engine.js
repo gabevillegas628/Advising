@@ -216,24 +216,66 @@ function auditGrades(rules, rec, usedInCore, electives) {
 
 // ---------- What can they take next? ----------
 
+// ---------- prerequisite grades ----------
+// The grade a prerequisite needs: a per-prerequisite exception, else the course's own minimum,
+// else the program default (C unless the rules say otherwise). "D" means any passing grade.
+function minGradeFor(rules, course, prereq) {
+  const c = rules.courses[course] || {};
+  return (c.prereq_min_grades || {})[prereq] || c.prereq_min_grade || (rules.grade_policy || {}).prereq_min_grade_default || 'C';
+}
+function meetsGrade(rules, grade, need) {
+  const gp = rules.grade_policy.grade_points;
+  if (!need || !(need in gp)) return true;
+  return grade in gp && gp[grade] >= gp[need];
+}
+// 'ok' (done with a good enough grade), 'tentative' (in progress: counts if they earn the grade),
+// 'low' (done, grade too low), or null (not taken)
+function prereqState(rules, rec, course, p) {
+  const r = rec[p];
+  if (!r) return null;
+  if (r.status === 'in_progress') return 'tentative';
+  if (r.status !== 'done') return null;
+  return meetsGrade(rules, r.grade, minGradeFor(rules, course, p)) ? 'ok' : 'low';
+}
+
 function prereqsMet(rules, rec, code) {
   const c = rules.courses[code] || {};
   let options = c.prereqs, assumed = false;
   if (options === undefined && c.elective && rules.default_elective_prereqs) { options = rules.default_elective_prereqs.options; assumed = true; }
-  const base = { assumed, unverified: !!c.verify, note: c.prereq_note || null, takeWith: [] };
+  const base = { assumed, unverified: !!c.verify, note: c.prereq_note || null, takeWith: [], tentative: [], low: [] };
   // Corequisites ("pre- or corequisite") never block: if not already done/in progress, take them together
   if (c.coreqs && c.coreqs.length && !c.coreqs.some(opt => opt.every(p => isDoneOrIP(rec, p)))) {
     base.takeWith = fewestMissing(rec, c.coreqs);
   }
   if (!options || !options.length) return { ok: true, missing: [], ...base };
-  const ok = options.some(opt => opt.every(p => isDoneOrIP(rec, p)));
-  return { ok, missing: ok ? [] : fewestMissing(rec, options), ...base };
+  const good = p => ['ok', 'tentative'].includes(prereqState(rules, rec, code, p));
+  const route = options.find(opt => opt.every(good));
+  if (route) {
+    // In-progress prerequisites count, as long as they earn the grade
+    base.tentative = route.filter(p => prereqState(rules, rec, code, p) === 'tentative')
+      .map(p => ({ code: p, need: minGradeFor(rules, code, p) })).filter(t => t.need !== 'D');
+    return { ok: true, missing: [], ...base };
+  }
+  // Fewest courses missing; on a tie, the route they've actually attempted (so the message names the low grade)
+  const untaken = list => list.filter(p => !rec[p]).length;
+  const missing = options.map(opt => opt.filter(p => !good(p))).sort((a, b) => a.length - b.length || untaken(a) - untaken(b))[0] || [];
+  base.low = missing.filter(p => prereqState(rules, rec, code, p) === 'low')
+    .map(p => ({ code: p, grade: rec[p].grade, need: minGradeFor(rules, code, p) }));
+  return { ok: false, missing, ...base };
 }
 
 // The alternative that needs the fewest additional courses (what to tell the student they still need)
 function fewestMissing(rec, options) {
   return options.map(opt => opt.filter(p => !isDoneOrIP(rec, p)))
     .sort((a, b) => a.length - b.length)[0] || [];
+}
+
+// "01:119:115 (C or better; has D)" for prerequisites taken with too low a grade
+function describeMissing(pm) {
+  return pm.missing.map(code => {
+    const low = (pm.low || []).find(l => l.code === code);
+    return low ? `${code} (${low.need} or better; has ${low.grade})` : code;
+  });
 }
 
 function eligibleNext(rules, rec, core, electives) {
@@ -308,6 +350,6 @@ function audit(rules, terms) {
   };
 }
 
-const api = { audit, buildRecord, prereqsMet, fillsCheck, level, subject, DONE, IN_PROGRESS, MISSING, REVIEW };
+const api = { audit, buildRecord, prereqsMet, prereqState, minGradeFor, meetsGrade, describeMissing, fillsCheck, level, subject, DONE, IN_PROGRESS, MISSING, REVIEW };
 if (typeof module !== 'undefined') module.exports = api;
 if (typeof window !== 'undefined') window.AdvisingEngine = api;
