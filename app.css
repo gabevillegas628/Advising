@@ -145,3 +145,37 @@ button { font: inherit; padding: 6px 14px; border: 1px solid var(--line); backgr
 .pmap .node:focus { outline: none; }
 .pmap .node:focus rect { stroke: var(--accent); }
 .privacy a { color: var(--accent); }
+
+/* ---------- goals & plan ---------- */
+.goal-body { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.goal-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.goal-label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); width: 72px; }
+.goal-chip { font-size: 13px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+.goal-chip.on { background: var(--done-bg); border-color: var(--done); color: var(--done); font-weight: 600; }
+.goal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 12px; }
+.goal-content { padding: 4px 14px 12px; font-size: 13.5px; }
+.goal-content h5 { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.goal-content ul { margin: 0; padding-left: 18px; }
+.goal-content li { margin: 4px 0; }
+.goal-content details summary { cursor: pointer; margin-top: 8px; color: var(--muted); }
+.pill.open { color: #1f4f8a; background: #dbe8fb; }
+.plan-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.plan-controls select { padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.plan-card ul { margin: 0; padding: 8px 14px 10px 30px; font-size: 13.5px; }
+.plan-card li { margin: 6px 0; }
+.tag.k-core { background: #ececf0; color: #3c3c43; }
+.tag.k-goal { background: var(--done-bg); color: var(--done); }
+.tag.k-fill { background: #e6effb; color: #1f4f8a; }
+.tag.k-pre { background: #f6f6f8; color: var(--muted); }
+
+/* ---------- map modes ---------- */
+.modes { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.modes .mode { border: 0; border-radius: 0; border-right: 1px solid var(--line); padding: 5px 12px; font-size: 13.5px; background: #fff; }
+.modes .mode:last-child { border-right: 0; }
+.modes .mode.active { background: var(--ink); color: #fff; }
+.pmap .node.summary rect { fill: #dbe8fb; stroke: #2b6cb0; stroke-dasharray: 5 3; stroke-width: 1.4; }
+.pmap .node.summary text.code { font-family: inherit; }
+.pmap .node.target rect { stroke: var(--accent); stroke-width: 3; }
+.path-btn { margin: 6px 0 4px; font-size: 13px; }
+.pill.later { color: #55555c; background: #ececf0; }

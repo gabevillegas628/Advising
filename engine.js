@@ -308,6 +308,6 @@ function audit(rules, terms) {
   };
 }
 
-const api = { audit, buildRecord, prereqsMet, level, subject, DONE, IN_PROGRESS, MISSING, REVIEW };
+const api = { audit, buildRecord, prereqsMet, fillsCheck, level, subject, DONE, IN_PROGRESS, MISSING, REVIEW };
 if (typeof module !== 'undefined') module.exports = api;
 if (typeof window !== 'undefined') window.AdvisingEngine = api;

@@ -10,6 +10,14 @@ The first tile, **Transcript read**, compares the GPA the tool computes with the
 
 The page's security policy blocks every request to another site, so transcript data can't leave the browser. Only the page's own files and the pdf.js library load.
 
+### Goals and the semester plan
+
+With a student loaded, pick their **goals & interests** (20 career goals and subjects from `interests.json`; picks are kept in memory only). Each goal shows its key electives with the student's status, core-course choices, and courses outside the major they'll need.
+
+The **semester plan** lays out what's left: remaining core requirements, the goals' key electives, and electives chosen to finish the elective rules (matching their interests where possible). Every course comes after its prerequisites and with its corequisites, overlapping courses are planned only once, odd/even-year courses land in the right years, and there's a cap on major courses per semester (default 4). It covers fall and spring only and doesn't know actual offering terms beyond what the rules say. The planner is `planner.js`, tested in `test/planner.test.js`.
+
+The **Prereq map** has three views: *Overview* ("Open now" collapses into one row per subject group; lines appear for the selected course), *Their semester plan*, and *Path to a course* (from the side panel: the quickest route to one course, for the student or from scratch).
+
 ### Editing the rules
 
 **Edit the rules →** on the audit page opens `editor.html`. It edits program rules and interests only and never sees student data:

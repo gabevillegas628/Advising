@@ -4,15 +4,21 @@
 (function () {
   const $ = id => document.getElementById(id);
   let RULES = null;
+  let INTERESTS = [];                 // career goals and subject interests (interests.json)
+  const GOALS = new Set();            // the student's picks, this session only; never saved
+  let MAX_PER_TERM = 4;
+  let CURRENT = null;                 // { terms, audit, reported, label, plan }
 
   // ---------- tiny DOM helper: all transcript text goes in as textContent, never HTML ----------
   function h(tag, attrs, ...kids) {
     const el = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) {
       if (v == null || v === false) continue;
-      if (k === 'class') el.className = v; else el.setAttribute(k, v);
+      if (k === 'class') el.className = v;
+      else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);   // never an inline handler (blocked by the page's policy)
+      else el.setAttribute(k, v);
     }
-    for (const kid of kids.flat()) {
+    for (const kid of kids.flat(Infinity)) {
       if (kid == null || kid === false) continue;
       el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
     }
@@ -29,6 +35,10 @@
       const res = await fetch('rules-2026.json', { cache: 'no-store' });
       if (!res.ok) throw new Error(res.status);
       setRules(await res.json());
+      try {
+        const ir = await fetch('interests.json', { cache: 'no-store' });
+        if (ir.ok) INTERESTS = (await ir.json()).interests || [];
+      } catch (e) { INTERESTS = []; }       // the audit works without interests
     } catch (e) {
       // Opened by double-clicking (file://): browsers block reading files that way
       $('rulesInfo').textContent = 'Rules not loaded. Open this page from its website, or load the rules file below.';
@@ -88,10 +98,12 @@
   }
 
   function clearAll() {
-    for (const id of ['summary', 'warnings', 'core', 'electives', 'next', 'transcript']) $(id).replaceChildren();
+    for (const id of ['summary', 'warnings', 'goals', 'core', 'electives', 'plan', 'next', 'transcript']) $(id).replaceChildren();
     $('results').hidden = true;
     $('start').hidden = false;
-    AdvisingMap.setAudit(null);
+    GOALS.clear(); CURRENT = null;
+    AdvisingMap.setAudit(null, null);
+    AdvisingMap.setPlan(null);
     showError('');
   }
 
@@ -99,13 +111,14 @@
   function run(terms, reported, label) {
     if (!RULES) return showError('Load the rules first.');
     const a = AdvisingEngine.audit(RULES, terms);
-    AdvisingMap.setAudit(a);
+    CURRENT = { terms, audit: a, reported, label, plan: null };
+    AdvisingMap.setAudit(a, terms);
     $('studentLabel').textContent = label;
     renderSummary(a, terms, reported);
     renderWarnings(a);
     renderCore(a);
     renderElectives(a);
-    renderNext(a);
+    refreshGoals();
     renderTranscript(terms);
     $('start').hidden = true;
     $('results').hidden = false;
@@ -196,6 +209,120 @@
     $('electives').replaceChildren(checks, counted, notCounted, unlisted);
   }
 
+  // ---------- goals & interests ----------
+  const selectedInterests = () => INTERESTS.filter(i => GOALS.has(i.id));
+  const interestScore = code => selectedInterests().reduce((s, it) => s + ((it.key || []).includes(code) ? 3 : (it.related || []).includes(code) ? 1 : 0), 0);
+  const interestMatches = code => selectedInterests().filter(it => (it.key || []).includes(code) || (it.related || []).includes(code))
+    .map(it => ({ name: it.name, key: (it.key || []).includes(code) }));
+
+  // Everything that depends on the chosen goals
+  function refreshGoals() {
+    if (!CURRENT) return;
+    renderPlan();          // first: the goal cards show each course's planned semester
+    renderGoals();
+    renderNext(CURRENT.audit);
+    if (!$('mapView').hidden) AdvisingMap.render();
+  }
+
+  // Where a course stands for this student
+  function courseStatus(code) {
+    const rec = CURRENT.audit.record, r = rec[code];
+    if (r && r.status === 'done') return { cls: 'done', text: `Done (${r.grade})` };
+    if (r && r.status === 'in_progress') return { cls: 'in_progress', text: 'In progress' };
+    for (const [name, opts] of Object.entries(RULES.conflict_sets)) {
+      if (name.startsWith('_') || !opts.flat().includes(code)) continue;
+      const other = opts.flat().find(x => x !== code && rec[x] && (rec[x].status === 'done' || rec[x].status === 'in_progress') && !opts.some(o => o.includes(x) && o.includes(code)));
+      if (other) return { cls: 'review', text: `Covered by ${other}` };
+    }
+    const planned = CURRENT.plan && CURRENT.plan.semesterOf[code];
+    const sem = planned ? CURRENT.plan.semesters[planned - 1].label : null;
+    if (!RULES.courses[code]) return { cls: 'missing', text: 'Not taken' };
+    const pm = AdvisingEngine.prereqsMet(RULES, rec, code);
+    if (pm.ok) return { cls: 'open', text: sem ? `Open now · planned ${sem}` : 'Open now' };
+    return { cls: sem ? 'later' : 'missing', text: `Needs ${pm.missing.join(', ')}${sem ? ` · planned ${sem}` : ''}` };
+  }
+
+  function renderGoals() {
+    const box = $('goals');
+    if (!INTERESTS.length) { box.replaceChildren(); return; }
+    const chipBtn = it => h('button', { type: 'button', class: 'goal-chip' + (GOALS.has(it.id) ? ' on' : ''), 'aria-pressed': String(GOALS.has(it.id)),
+      onclick: () => { GOALS.has(it.id) ? GOALS.delete(it.id) : GOALS.add(it.id); refreshGoals(); } }, it.name);
+    const picker = h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, 'Goals & interests', h('span', { class: 'year' }, 'Pick what the student is aiming for. Nothing is saved.')),
+      h('div', { class: 'goal-body' },
+        h('div', { class: 'goal-group' }, h('span', { class: 'goal-label' }, 'Careers'), INTERESTS.filter(i => i.kind === 'career').map(chipBtn)),
+        h('div', { class: 'goal-group' }, h('span', { class: 'goal-label' }, 'Subjects'), INTERESTS.filter(i => i.kind === 'subject').map(chipBtn))));
+    box.replaceChildren(picker, selectedInterests().length ? h('div', { class: 'goal-grid' }, selectedInterests().map(goalCard)) : null);
+  }
+
+  function goalCard(it) {
+    const rec = CURRENT.audit.record;
+    const line = code => {
+      const st = courseStatus(code);
+      return h('li', {}, h('code', {}, code), ' ', (RULES.courses[code] || {}).title || '', ' ', h('span', { class: `pill ${st.cls}` }, st.text));
+    };
+    const outside = (it.outside_major || []).map(o => {
+      const r = o.code && rec[o.code];
+      const st = r && r.status === 'done' ? h('span', { class: 'pill done' }, `Done (${r.grade})`) : r && r.status === 'in_progress' ? h('span', { class: 'pill in_progress' }, 'In progress') : h('span', { class: 'pill missing' }, 'Not taken');
+      return h('li', {}, o.code ? h('code', {}, o.code) : null, o.code ? ' ' : null, o.title, ' ', st, o.verify ? h('span', { class: 'muted small' }, ' (number unconfirmed)') : null, h('div', { class: 'muted small' }, o.why));
+    });
+    return h('div', { class: 'card goal-card' },
+      h('div', { class: 'card-head' }, it.name, h('span', { class: 'year' }, it.kind === 'career' ? 'Career goal' : 'Subject')),
+      h('div', { class: 'goal-content' },
+        it.description ? h('p', { class: 'muted' }, it.description) : null,
+        h('h5', {}, 'Key electives'), h('ul', {}, (it.key || []).map(line)),
+        (it.related || []).length ? h('details', {}, h('summary', {}, `Related electives (${it.related.length})`), h('ul', {}, it.related.map(line))) : null,
+        (it.core_choices || []).length ? [h('h5', {}, 'Core-course choices'), h('ul', {}, it.core_choices.map(t => h('li', {}, t)))] : null,
+        outside.length ? [h('h5', {}, 'Outside the major'), h('ul', {}, outside)] : null,
+        (it.notes || []).length ? [h('h5', {}, 'Notes'), h('ul', {}, it.notes.map(t => h('li', {}, t)))] : null));
+  }
+
+  // ---------- semester plan ----------
+  const SHORT_CHECK = { 'Total elective credits': 'credits', 'Credits at 300-400 level': '300-400 credits', 'Lab courses (300-400 level)': 'a lab' };
+  function reasonTag(c) {
+    if (c.kind === 'core') return h('span', { class: 'tag k-core' }, c.reasons[0].replace('Core: ', 'Core · '));
+    if (c.kind === 'goal') return h('span', { class: 'tag k-goal' }, c.reasons.filter(r => r.startsWith('Goal: ')).map(r => r.slice(6)).join(', '));
+    if (c.kind === 'fill') {
+      const parts = c.reasons[0].replace('Elective: ', '').split(', ').map(x => SHORT_CHECK[x] || x.replace(/ \(.*\)/, ' group'));
+      return h('span', { class: 'tag k-fill' }, 'Elective · ' + parts.join(', '));
+    }
+    return h('span', { class: 'tag k-pre' }, c.reasons[0].replace('Needed for ', 'needed for ').replace('Goes with ', 'goes with '));
+  }
+
+  function renderPlan() {
+    const sel = selectedInterests();
+    const p = AdvisingPlanner.plan(RULES, CURRENT.terms, { targets: AdvisingPlanner.interestTargets(sel), interests: sel, maxPerTerm: MAX_PER_TERM });
+    CURRENT.plan = p;
+    AdvisingMap.setPlan(p, sel.map(i => i.name));
+    const per = h('select', { 'aria-label': 'Major courses per semester' }, [2, 3, 4, 5, 6].map(n => { const o = h('option', { value: String(n) }, `${n} major courses a semester`); if (n === MAX_PER_TERM) o.selected = true; return o; }));
+    per.onchange = () => { MAX_PER_TERM = +per.value; refreshGoals(); };
+    const mapBtn = h('button', { type: 'button' }, 'Show on the prereq map');
+    mapBtn.onclick = () => { AdvisingMap.setMode('plan'); showTab('map'); };
+    const controls = h('div', { class: 'plan-controls' }, per, p.semesters.length ? mapBtn : null,
+      sel.length ? h('span', { class: 'muted small' }, `Planning toward: ${sel.map(i => i.name).join(', ')}`) : h('span', { class: 'muted small' }, 'Pick goals above to plan toward them; without goals this plans the rest of the major.'));
+    const cards = p.semesters.map(s => {
+      const cr = s.courses.reduce((t, c) => t + (c.cr || 0), 0);
+      return h('div', { class: 'card plan-card' },
+        h('div', { class: 'card-head' }, s.label, h('span', { class: 'year' }, `${s.courses.length} course${s.courses.length > 1 ? 's' : ''} · ${cr} cr`)),
+        h('ul', {}, s.courses.map(c => h('li', {}, h('code', {}, c.code), ' ', c.title || h('span', { class: 'muted' }, 'not in the rules'), c.cr ? h('span', { class: 'muted' }, ` (${c.cr})`) : null,
+          h('div', {}, reasonTag(c),
+            c.coreq.length ? h('span', { class: 'tag with' }, 'with ' + c.coreq.join(' + ')) : null,
+            c.offered ? h('span', { class: 'tag' }, c.offered) : null,
+            c.assumed ? h('span', { class: 'tag assumed' }, 'prereqs assumed') : null)))));
+    });
+    const extras = [];
+    if (p.remaining.length) extras.push(h('div', { class: 'warn soft' }, 'After this plan the electives are still short: ' + p.remaining.map(r => `${r.name.replace('Distribution: ', '')} (${r.have} of ${r.need})`).join('; ') + '. Add courses by hand.'));
+    if (p.skipped.length) extras.push(h('p', { class: 'muted small' }, 'Left out because they overlap: ' + p.skipped.map(x => `${x.code} (${x.why})`).join('; ') + '.'));
+    p.notes.forEach(n => extras.push(h('p', { class: 'muted small' }, n)));
+    const outside = [...new Map(sel.flatMap(it => (it.outside_major || []).map(o => [o.code || o.title, o]))).values()]
+      .filter(o => !(o.code && CURRENT.audit.record[o.code]));
+    if (outside.length) extras.push(h('p', { class: 'small' }, h('strong', {}, 'Also fit in (outside the major): '), outside.map(o => `${o.code ? o.code + ' ' : ''}${o.title}`).join('; ')));
+    $('plan').replaceChildren(controls,
+      cards.length ? h('div', { class: 'plan-grid' }, cards) : h('div', { class: 'card' }, h('div', { class: 'row' }, pill('done'), h('div', {}, 'Nothing left to plan: every requirement is done or in progress.'))),
+      ...extras,
+      h('p', { class: 'muted small' }, `Major courses only, up to ${MAX_PER_TERM} a semester (a small lab rides along with its lecture), leaving room for general education. Fall and spring only. Check the Schedule of Classes for when each course actually runs.`));
+  }
+
   function renderNext(a) {
     const N = a.eligibleNext;
     const cards = [];
@@ -215,11 +342,13 @@
         opts[0].courses.map(c => c.ok ? c.code : `${c.code} (needs ${c.missing.join(', ')})`).join(' + '))))));
 
     if (N.unmetElectiveChecks.length) {
-      const multi = N.electives.filter(c => c.fills.length >= 3).sort((x, y) => y.fills.length - x.fills.length);
+      // With goals picked, courses that match them come first
+      const rank = (x, y) => interestScore(y.code) - interestScore(x.code) || y.fills.length - x.fills.length;
+      const multi = N.electives.filter(c => c.fills.length >= 3).sort(rank);
       if (multi.length) cards.push(h('div', { class: 'card' }, h('div', { class: 'card-head' }, 'Electives that fill several gaps'),
         h('ul', {}, multi.slice(0, 12).map(electiveItem))));
       for (const need of N.unmetElectiveChecks.filter(n => n.startsWith('Distribution') || n.startsWith('Lab'))) {
-        const opts = N.electives.filter(c => c.fills.includes(need));
+        const opts = N.electives.filter(c => c.fills.includes(need)).sort(rank);
         cards.push(h('div', { class: 'card' }, h('div', { class: 'card-head' }, need.replace('Distribution: ', ''), h('span', { class: 'year' }, `${opts.length} open`)),
           h('ul', {}, opts.slice(0, 10).map(electiveItem), opts.length > 10 ? h('li', { class: 'muted' }, `…and ${opts.length - 10} more`) : null)));
       }
@@ -234,7 +363,8 @@
       c.lab ? h('span', { class: 'tag' }, 'LAB') : null, c.offered ? h('span', { class: 'tag' }, c.offered) : null,
       c.takeWith && c.takeWith.length ? h('span', { class: 'tag with' }, 'take with ' + c.takeWith.join(' + ')) : null,
       c.assumed ? h('span', { class: 'tag assumed', title: 'Prerequisites not in the rules yet; assumed to be a year of General Biology' }, 'prereqs assumed') : null,
-      c.note ? h('div', { class: 'muted small' }, c.note) : null);
+      c.note ? h('div', { class: 'muted small' }, c.note) : null,
+      CURRENT ? interestMatches(c.code).map(m => h('span', { class: 'tag k-goal' }, (m.key ? '★ ' : '') + m.name)) : null);
   }
 
   function renderTranscript(terms) {
